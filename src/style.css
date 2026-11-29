@@ -187,3 +187,12 @@ textarea{width:100%;font:inherit;font-size:.92rem;border:1px solid var(--line);b
 .video .play::after{content:"";position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff}
 .video iframe{display:block;width:min(100%,300px);aspect-ratio:9/16;margin:.5rem auto;border:0;border-radius:14px}
 .video .hint{text-align:center}
+/* Mandelbrot */
+.fractal{position:relative;margin:.4rem 0}
+.fractal canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;border-radius:10px;background:#000;cursor:zoom-in;touch-action:manipulation}
+.fractal-busy{position:absolute;right:.6rem;top:.5rem;font-size:.8rem;color:#fff;background:rgba(0,0,0,.55);border-radius:999px;padding:.1rem .6rem}
+.prints{border-top:4px solid var(--s4,#eda100)}
+.prints h2{margin-top:0}
+.print-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.4rem 0 .6rem}
+.print-row img{width:100%;height:auto;border-radius:8px;display:block}
+.prints .btn{display:inline-block;text-decoration:none}
