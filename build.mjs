@@ -92,6 +92,8 @@ const tile = (p, tag = 'h2') => `<a class="tile" href="/${p.slug}/"><span class=
 const VIDEOS = {
   'monty-hall-problem': { id: 'XdXrWAEDDdQ', name: 'Should you switch doors? The Monty Hall problem in 10,000 games', date: '2026-11-28T17:50:00+10:00', dur: 'PT32S',
     blurb: 'Play one round, then run 10,000 games, in 32 seconds.' },
+  'birthday-paradox': { id: '2RaYSHWVwcA', name: 'Only 23 people for a shared birthday? The birthday paradox, tested', date: '2026-11-29T18:00:00+10:00', dur: 'PT37S',
+    blurb: 'Rooms of 23 random birthdays, then 1,000 rooms, in 37 seconds.' },
 };
 const videoBlock = (slug, v) => `<section class="card video">
 <h2>▶️ Watch it in 30 seconds</h2>
