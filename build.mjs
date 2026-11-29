@@ -90,7 +90,7 @@ const tile = (p, tag = 'h2') => `<a class="tile" href="/${p.slug}/"><span class=
 
 /* ---------- YouTube Shorts embedded on paradox pages (click-to-load, privacy-enhanced) ---------- */
 const VIDEOS = {
-  'monty-hall-problem': { id: 'XdXrWAEDDdQ', name: 'Should you switch doors? The Monty Hall problem in 10,000 games', date: '2026-11-28', dur: 'PT32S',
+  'monty-hall-problem': { id: 'XdXrWAEDDdQ', name: 'Should you switch doors? The Monty Hall problem in 10,000 games', date: '2026-11-28T17:50:00+10:00', dur: 'PT32S',
     blurb: 'Play one round, then run 10,000 games, in 32 seconds.' },
 };
 const videoBlock = (slug, v) => `<section class="card video">
