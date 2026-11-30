@@ -77,7 +77,71 @@ export const LOGIC = [
     ['How long is Australia\'s coastline?', 'There\'s no single answer: published figures vary widely depending on the map scale used and whether islands are included. Any figure should be quoted with the scale it was measured at.'],
     ['What is a fractal?', 'A shape that shows similar detail at every scale, so zooming in reveals more structure. Coastlines, clouds, mountain ranges and river networks are natural examples.'],
   ],
-  related: ['zenos-paradox', 'benfords-law'],
+  related: ['mandelbrot-set', 'zenos-paradox'],
+},
+
+/* =============================== MANDELBROT =============================== */
+{
+  slug: 'mandelbrot-set', category: 'Maths and logic', icon: '🌀', short: 'Mandelbrot set',
+  title: 'The Mandelbrot set: a finite shape with an infinitely long edge',
+  metaTitle: 'Mandelbrot Set Explorer — Zoom In Forever and Measure Its Infinite Edge',
+  description: 'One line of maths draws a shape with a finite area but an edge of infinite length. Zoom into the Mandelbrot set yourself, then measure its area and border and watch them disagree.',
+  tagline: 'One tiny rule, repeated, draws a shape you can zoom into forever without reaching the bottom.',
+  teaser: 'Finite area, infinitely long edge, one line of maths. Zoom in and measure it yourself.',
+  puzzle: `<p>Take a number <em>c</em>, start at zero, and keep applying one rule: <b>square it and add <em>c</em></b>. For some values of <em>c</em> the result stays small forever. For others it races off towards infinity. Colour the first kind black and you get the Mandelbrot set.</p>
+<p>The black shape fits comfortably inside a 3 × 3 square, and its area is about 1.5. But its edge is <b>infinitely long</b>, and however far you zoom in, you never run out of new detail. How can a shape this small, made by a rule this simple, hold infinite complexity?</p>`,
+  lab: `<div data-sim="mandelbrot">
+<section class="card lab">
+<h2>🔍 Zoom in yourself</h2>
+<div class="controls">
+<label>Colours <select name="palette"><option value="classic">Classic blue and gold</option><option value="kookaburra">Kookaburra</option><option value="greengold">Green and gold</option><option value="outback">Outback</option><option value="christmas">Christmas</option></select></label>
+<button type="button" class="btn alt" data-out>Zoom out</button>
+<button type="button" class="btn alt" data-reset>Start again</button>
+</div>
+<div class="row presets"><span>Famous places:</span><button type="button" class="chip" data-spot="seahorse">Seahorse Valley</button><button type="button" class="chip" data-spot="elephant">Elephant Valley</button><button type="button" class="chip" data-spot="spiral">Double spiral</button><button type="button" class="chip" data-spot="mini">A baby Mandelbrot</button></div>
+<div class="fractal"><canvas data-canvas width="960" height="640" aria-label="The Mandelbrot set. Tap or click to zoom in where you touch."></canvas><span class="fractal-busy" data-busy hidden>Drawing…</span></div>
+<p class="msg" data-msg aria-live="polite"></p>
+<p class="hint">Tap or click anywhere to zoom in 4× on that spot. Black points never escape; the colours show how quickly the other points fly off to infinity. After about 20 zooms (around a trillion times magnification), your browser runs out of decimal places and the picture turns blocky.</p>
+</section>
+<section class="card lab">
+<h2>📏 Measure the area and the edge</h2>
+<p>Cover the set with a grid of squares. Count the squares inside it to estimate the <b>area</b>, and count the squares that sit on its edge to estimate the <b>length of the border</b>. Then make the squares smaller and measure again.</p>
+<div class="controls"><button type="button" class="btn" data-measure>Measure with finer and finer grids</button></div>
+<h3>Area</h3>
+<div data-area></div>
+<h3>Length of the edge</h3>
+<div data-edge></div>
+<p class="msg" data-mmsg aria-live="polite"></p>
+<p class="hint">Each grid has squares half the width of the one before. The area settles at about 1.51, but the edge keeps growing with every finer grid and never settles, just like the coastline paradox. (It grows slowly here because a grid square can't see filaments thinner than itself; zoom in above to see how much detail each square hides.)</p>
+</section>
+</div>
+<aside class="card prints">
+<h2>🖼️ Fractal prints</h2>
+<div class="print-row"><img src="/media/print-classic.jpg" alt="Classic blue and gold Mandelbrot set print" width="300" height="200" loading="lazy"><img src="/media/print-greengold.jpg" alt="Green and gold Mandelbrot spiral print" width="300" height="200" loading="lazy"><img src="/media/print-outback.jpg" alt="Outback-coloured Mandelbrot spiral print" width="300" height="200" loading="lazy"></div>
+<p>Like what you see? The deep zooms above, including the Australian colourways, are available as high-resolution printable wall art from our sister shop, rendered at poster size (up to 36 × 24 inches) so every filament stays sharp.</p>
+<p><a class="btn" href="https://ozboxprints.etsy.com/?section_id=61729456" rel="noopener">See the fractal prints on Etsy</a></p>
+<p>🎄 New for Christmas: the Mandelbrot spiral in red, green and gold, and a <a href="https://ozboxprints.etsy.com/listing/4628766926" rel="noopener">fractal Christmas tree</a> with printable 5×7 card fronts. <a href="https://ozboxprints.etsy.com/?section_id=61729478" rel="noopener">See the Christmas prints</a>.</p>
+</aside>`,
+  explain: `<h2>The rule</h2>
+<p>Pick a number <em>c</em> (it can be a complex number, which is just a point on a flat plane). Start with <em>z</em> = 0 and repeat:</p>
+<p class="formula">z → z² + c</p>
+<p>Try <em>c</em> = 1: you get 0, 1, 2, 5, 26, 677… and it explodes, so 1 is <b>outside</b> the set. Try <em>c</em> = −1: you get 0, −1, 0, −1… forever, so −1 is <b>inside</b>. Every point on the picture is one value of <em>c</em>, and the computer simply runs the rule to see whether it escapes. Once <em>z</em> gets further than 2 from zero it's guaranteed to escape, so that's when the computer stops counting and picks a colour based on how many steps it took.</p>
+<h2>Why the edge is infinitely long</h2>
+<p>Near the edge, a tiny change in <em>c</em> flips a point from "escapes after 900 steps" to "never escapes". Zoom in on any piece of the edge and you find more spirals, branches and tendrils, and more again inside those. Like a coastline, the edge is rough at every scale, so each finer measurement finds more wiggles to follow and the length keeps growing without limit.</p>
+<p>In fact it's as rough as a line can possibly be. In 1998 Japanese mathematician Mitsuhiro Shishikura proved that the boundary has a <b>fractal dimension of 2</b>, the same as a filled-in area, even though the boundary itself has zero area. A coastline like Britain's comes out at about 1.25.</p>
+<h2>But the area is finite</h2>
+<p>The whole set sits inside a circle of radius 2, so its area can't be more than about 12.6. Careful computer estimates put it at about <b>1.506</b>, although nobody has a formula for the exact value. That's the paradox in the measuring lab: the area settles down while the edge keeps growing.</p>
+<h2>Baby Mandelbrots everywhere</h2>
+<p>Zoom into the filaments and you keep finding small copies of the whole set, each with its own spirals and its own smaller copies. They're never exact copies, though, and the decorations around them change depending on where you are. That's why the Mandelbrot set is more varied than a simple repeating fractal like a snowflake curve. Remarkably, it's also all one piece: mathematicians Adrien Douady and John Hubbard proved in 1982 that every one of those babies is connected to the main body by threads, however thin.</p>
+<h2>History</h2>
+<p>The set is named after Benoit Mandelbrot, the mathematician who also made the coastline paradox famous. Working at IBM, he produced some of the first computer pictures of it around 1980, and a 1985 <em>Scientific American</em> article made it one of the most recognised images in mathematics. Robert Brooks and Peter Matelski had drawn a rough version in 1978, using printed characters on a computer printout.</p>`,
+  faq: [
+    ['What is the Mandelbrot set?', 'It\'s the set of numbers c for which repeating z → z² + c, starting from z = 0, never runs off to infinity. Drawn as a picture, those numbers form the famous black shape, and the colours outside show how quickly the other numbers escape.'],
+    ['Is the Mandelbrot set infinite?', 'Its area is finite, about 1.506, and it fits inside a circle of radius 2. Its edge is infinitely long and infinitely detailed, so you can zoom in forever and keep finding new shapes.'],
+    ['Why can\'t I zoom in forever on a computer?', 'Ordinary computer numbers carry about 16 significant digits. Beyond about a trillion times magnification, neighbouring pixels round to the same number and the picture turns blocky. Specialist programs use extra-precision arithmetic to go far deeper.'],
+    ['How is the Mandelbrot set related to the coastline paradox?', 'Both have edges that are rough at every scale, so their measured length keeps growing as you measure more finely. The Mandelbrot set\'s edge is as rough as a line can be, with a fractal dimension of 2.'],
+  ],
+  related: ['coastline-paradox', 'zenos-paradox'],
 },
 
 /* =============================== HILBERT =============================== */
