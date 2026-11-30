@@ -119,7 +119,8 @@ export const LOGIC = [
 <h2>🖼️ Fractal prints</h2>
 <div class="print-row"><img src="/media/print-classic.jpg" alt="Classic blue and gold Mandelbrot set print" width="300" height="200" loading="lazy"><img src="/media/print-greengold.jpg" alt="Green and gold Mandelbrot spiral print" width="300" height="200" loading="lazy"><img src="/media/print-outback.jpg" alt="Outback-coloured Mandelbrot spiral print" width="300" height="200" loading="lazy"></div>
 <p>Like what you see? The deep zooms above, including the Australian colourways, are available as high-resolution printable wall art from our sister shop, rendered at poster size (up to 36 × 24 inches) so every filament stays sharp.</p>
-<p><a class="btn" href="https://www.etsy.com/shop/OzboxPrints?section_id=61729456" rel="noopener">See the fractal prints on Etsy</a></p>
+<p><a class="btn" href="https://ozboxprints.etsy.com/?section_id=61729456" rel="noopener">See the fractal prints on Etsy</a></p>
+<p>🎄 New for Christmas: the Mandelbrot spiral in red, green and gold, and a <a href="https://ozboxprints.etsy.com/listing/4628766926" rel="noopener">fractal Christmas tree</a> with printable 5×7 card fronts. <a href="https://ozboxprints.etsy.com/?section_id=61729478" rel="noopener">See the Christmas prints</a>.</p>
 </aside>`,
   explain: `<h2>The rule</h2>
 <p>Pick a number <em>c</em> (it can be a complex number, which is just a point on a flat plane). Start with <em>z</em> = 0 and repeat:</p>
