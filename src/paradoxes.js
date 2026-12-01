@@ -6,6 +6,17 @@ import { STATISTICS } from './content/statistics.js';
 import { PHYSICS } from './content/physics.js';
 import { LOGIC } from './content/logic.js';
 
+// Birthday lab: render the calendar grid and the 23-person stats in the HTML, so nothing jumps when the script runs
+const BMONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const BDAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const birthdayCal = BMONTHS.map((m, mi) => `<div class="calrow"><span>${m}</span>${Array.from({ length: 31 }, (_, d) =>
+  d < BDAYS[mi] ? `<i data-d="${BDAYS.slice(0, mi).reduce((a, b) => a + b, 0) + d}"></i>` : '<i class="na"></i>').join('')}</div>`).join('');
+const birthdayStats = (n => { let q = 1; for (let k = 0; k < n; k++) q *= (365 - k) / 365;
+  const pc = v => (v * 100).toFixed(1) + '%';
+  return `<div class="stat s1"><small>Chance two or more share a birthday</small><b>${pc(1 - q)}</b></div>` +
+    `<div class="stat"><small>Pairs of people to compare</small><b>${n * (n - 1) / 2}</b></div>` +
+    `<div class="stat"><small>Chance someone shares <em>your</em> birthday</small><b>${pc(1 - (364 / 365) ** (n - 1))}</b></div>`; })(23);
+
 export const CATEGORIES = ['Probability', 'Statistics', 'Physics', 'Maths and logic'];
 
 const LAUNCH = [
@@ -74,11 +85,11 @@ const LAUNCH = [
   lab: `<section class="card lab" data-sim="birthday">
 <h2>🎂 Fill a room</h2>
 <div class="controls"><label class="grow">People in the room: <b data-n>23</b><input type="range" name="people" min="2" max="100" value="23"></label></div>
-<div class="stats" data-out></div>
+<div class="stats" data-out>${birthdayStats}</div>
 <div class="row"><button type="button" class="btn" data-room>Fill a new room</button><button type="button" class="btn alt" data-many>Fill 1,000 rooms</button></div>
 <p class="msg" data-roommsg aria-live="polite"></p>
 <p class="msg" data-manymsg aria-live="polite"></p>
-<div class="cal" data-cal aria-label="Birthdays in this room, by date"></div>
+<div class="cal" data-cal aria-label="Birthdays in this room, by date">${birthdayCal}</div>
 <p class="hint">Each square is a day of the year. Pale squares have one birthday; dark squares with a number are shared. Birthdays are random and equally likely, ignoring 29 February.</p>
 <h3>How the chance grows with the size of the room</h3>
 <div data-chart></div>

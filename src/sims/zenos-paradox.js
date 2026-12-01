@@ -12,8 +12,9 @@ function draw(a, t, tm) {
   for (let m = 0; m <= MAXX; m += 10) { const tx = svgEl('text', { x: x(m), y: 92, 'text-anchor': 'middle', class: 'tick' }); tx.textContent = m + ' m'; svg.append(tx); }
   svg.append(svgEl('line', { x1: x(1000 / 9), x2: x(1000 / 9), y1: 20, y2: 76, stroke: '#8a84a3', 'stroke-dasharray': '3 3' }));
   const c = svgEl('text', { x: x(1000 / 9) + 4, y: 18, class: 'tick' }); c.textContent = 'catch-up point'; svg.append(c);
-  const A = svgEl('text', { x: x(a), y: 62, 'text-anchor': 'middle', 'font-size': 22 }); A.textContent = '🏃';
-  const T = svgEl('text', { x: x(t), y: 62, 'text-anchor': 'middle', 'font-size': 22 }); T.textContent = '🐢';
+  // both emoji face left on every platform; mirror them so they run towards the finish (left to right)
+  const runner = (pos, ch) => { const e = svgEl('text', { x: 0, y: 62, 'text-anchor': 'middle', 'font-size': 22, transform: `translate(${x(pos)} 0) scale(-1 1)` }); e.textContent = ch; return e; };
+  const A = runner(a, '🏃'), T = runner(t, '🐢');
   svg.append(A, T);
   $('[data-now]', root).innerHTML = `Time <b>${tm.toFixed(tm < 11 ? 4 : 2)} s</b> · Achilles at <b>${a.toFixed(4)} m</b> · tortoise at <b>${t.toFixed(4)} m</b> · gap <b>${dist(Math.max(0, t - a))}</b>`;
 }

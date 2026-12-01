@@ -17,7 +17,7 @@ chart.update([curve], 100);
 
 // calendar grid
 const cal = $('[data-cal]', root);
-cal.innerHTML = MONTHS.map((m, mi) => `<div class="calrow"><span>${m}</span>${Array.from({ length: 31 }, (_, d) =>
+if (!cal.querySelector('i')) cal.innerHTML = MONTHS.map((m, mi) => `<div class="calrow"><span>${m}</span>${Array.from({ length: 31 }, (_, d) =>
   d < DAYS[mi] ? `<i data-d="${DAYS.slice(0, mi).reduce((a, b) => a + b, 0) + d}"></i>` : '<i class="na"></i>').join('')}</div>`).join('');
 const cells = [...cal.querySelectorAll('i[data-d]')].sort((a, b) => a.dataset.d - b.dataset.d);
 
