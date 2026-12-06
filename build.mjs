@@ -103,6 +103,8 @@ const VIDEOS = {
     blurb: 'Play one round, then run 10,000 games, in 32 seconds.' },
   'birthday-paradox': { id: '2RaYSHWVwcA', name: 'Only 23 people for a shared birthday? The birthday paradox, tested', date: '2026-11-29T18:00:00+10:00', dur: 'PT37S',
     blurb: 'Rooms of 23 random birthdays, then 1,000 rooms, in 37 seconds.' },
+  'false-positive-paradox': { id: 'vUAgi8dTJUE', name: "A 99% accurate test that's wrong 91% of the time", date: '2026-12-06T18:00:00+10:00', dur: 'PT36S',
+    blurb: '1,000 people take a 99% accurate test for a rare condition, in 36 seconds.' },
 };
 const videoBlock = (slug, v) => `<section class="card video">
 <h2>▶️ Watch it in 30 seconds</h2>
