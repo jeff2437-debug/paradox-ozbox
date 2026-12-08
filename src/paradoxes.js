@@ -30,7 +30,7 @@ const LAUNCH = [
   teaser: 'Switching wins 2 times in 3. Play it, then run 10,000 games.',
   puzzle: `<p>You're on a game show facing three closed doors. Behind one is a car; behind the other two are goats. You pick a door. The host, who knows what's behind every door, then opens one of the <em>other</em> doors to reveal a goat. He offers you a choice: stick with your door, or switch to the one remaining closed door.</p>
 <p>Two doors are left, so it feels like a 50/50 coin toss. <b>It isn't.</b> Switching wins the car two times out of three.</p>`,
-  lab: `<section class="card lab" data-play>
+  lab: `<section class="card lab google-auto-ads-ignore" data-play>
 <h2>🚪 Play it yourself</h2>
 <div class="doors">${[1, 2, 3].map(n => `<button class="door" type="button" aria-label="Door ${n}"><span class="num">${n}</span><span class="behind"></span></button>`).join('')}</div>
 <p class="msg" data-msg aria-live="polite"></p>
@@ -38,7 +38,7 @@ const LAUNCH = [
 <div class="stats"><div class="stat s2"><small>When you stuck</small><b data-tally="stick"></b></div><div class="stat s1"><small>When you switched</small><b data-tally="switch"></b></div></div>
 <p class="hint">Play ten or twenty rounds each way. Your own results will wobble, which is why the simulator below runs thousands.</p>
 </section>
-<section class="card lab" data-simulate>
+<section class="card lab google-auto-ads-ignore" data-simulate>
 <h2>📈 Run thousands of games</h2>
 <div class="controls">
 <label>Doors ${sel('doors', ['3', '10', '100'], '3')}</label>
@@ -82,7 +82,7 @@ const LAUNCH = [
   teaser: 'Just 23 people gives better than even odds. Fill random rooms and check.',
   puzzle: `<p>How many people need to be in a room before there's a better-than-even chance that two of them share a birthday? Most people guess somewhere around 180, about half of 365.</p>
 <p>The real answer is <b>23</b>. With 50 people it's about 97%, and with 70 it's over 99.9%.</p>`,
-  lab: `<section class="card lab" data-sim="birthday">
+  lab: `<section class="card lab google-auto-ads-ignore" data-sim="birthday">
 <h2>🎂 Fill a room</h2>
 <div class="controls"><label class="grow">People in the room: <b data-n>23</b><input type="range" name="people" min="2" max="100" value="23"></label></div>
 <div class="stats" data-out>${birthdayStats}</div>
@@ -134,7 +134,7 @@ const LAUNCH = [
 <tr><td>All patients</td><td class="n">273 of 350 (78%)</td><td class="n"><b>289 of 350 (83%)</b></td></tr>
 </tbody></table></div>
 <p class="hint">Source: Charig and colleagues, <em>British Medical Journal</em>, 1986. A was open surgery; B was a less invasive keyhole procedure.</p>
-<section class="card lab" data-sim="simpsons">
+<section class="card lab google-auto-ads-ignore" data-sim="simpsons">
 <h2>⚖️ Change who gets Treatment A</h2>
 <p>Keep each treatment's success rate within each group exactly as in the study, but change the mix of patients sent to Treatment A.</p>
 <div class="controls"><label class="grow"><span data-mixlabel></span><input type="range" name="mix" min="0" max="100" value="75"></label></div>
@@ -173,7 +173,7 @@ const LAUNCH = [
   teaser: 'Pick any three coin flips and the computer will beat you — up to 7 times in 8.',
   puzzle: `<p>Two players each choose a sequence of three coin flips, such as heads-heads-tails. A fair coin is flipped over and over, and whoever's sequence turns up first wins.</p>
 <p>Every three-flip sequence is equally likely to appear in any three particular flips, so this sounds like a fair game. But the second player can <b>always</b> pick a sequence that beats the first player's, with odds of at least 2 to 1. It's like rock-paper-scissors: there is no best choice.</p>`,
-  lab: `<section class="card lab" data-play>
+  lab: `<section class="card lab google-auto-ads-ignore" data-play>
 <h2>🪙 Play the computer</h2>
 <p>Tap the coins to choose your sequence, then start. The computer chooses second.</p>
 <div class="row coins-pick">${[0, 1, 2].map(i => `<button type="button" class="coin big H" data-pos="${i}">H</button>`).join('')}<button type="button" class="btn" data-start>Start</button></div>
@@ -182,7 +182,7 @@ const LAUNCH = [
 <div class="flips" data-flips></div>
 <p class="msg" data-msg aria-live="polite"></p>
 </section>
-<section class="card lab" data-race>
+<section class="card lab google-auto-ads-ignore" data-race>
 <h2>🏁 Race any two sequences</h2>
 <div class="controls"><label>Sequence 1 <select name="a"></select></label><label>Sequence 2 <select name="b"></select></label><button type="button" class="btn" data-run>Race 10,000 times</button></div>
 <div data-bars></div>
@@ -224,7 +224,7 @@ const LAUNCH = [
   teaser: 'You draw gold. Is the other coin gold? The answer is 2/3, not 1/2.',
   puzzle: `<p>There are three boxes. One holds two gold coins, one holds two silver coins, and one holds one of each. You choose a box at random and, without looking, take out one coin. It's gold.</p>
 <p>What's the chance the other coin in that box is also gold? Most people say <b>1/2</b>: it must be either the gold–gold box or the gold–silver box. The real answer is <b>2/3</b>.</p>`,
-  lab: `<section class="card lab" data-play>
+  lab: `<section class="card lab google-auto-ads-ignore" data-play>
 <h2>📦 Draw a coin</h2>
 <div class="boxes">
 <div class="box"><b>Gold–gold</b><span><span class="medal G">Gold</span><span class="medal G">Gold</span></span></div>
@@ -236,7 +236,7 @@ const LAUNCH = [
 <div class="row" data-guess hidden><button type="button" class="btn" data-g="G">Gold</button><button type="button" class="btn alt" data-g="S">Silver</button></div>
 <p class="msg" data-tally aria-live="polite"></p>
 </section>
-<section class="card lab" data-simulate>
+<section class="card lab google-auto-ads-ignore" data-simulate>
 <h2>📈 Simulate thousands of draws</h2>
 <div class="controls"><label>Draws ${sel('draws', ['1000', '10000', '100000'], '10000')}</label><button type="button" class="btn" data-run>Run again</button></div>
 <p>Of the draws that came up gold, how often was the other coin gold too?</p>
@@ -270,7 +270,7 @@ const LAUNCH = [
   teaser: 'A 99% accurate test can be wrong most times it says "positive". See 1,000 people.',
   puzzle: `<p>A condition affects 1 in 1,000 people. A test for it catches 99% of people who have it, and correctly clears 99% of people who don't. You test positive.</p>
 <p>What's the chance you actually have it? Most people say about 99%. The real answer is <b>about 9%</b>. More than nine out of ten positive results are false alarms.</p>`,
-  lab: `<section class="card lab" data-sim="false-positive">
+  lab: `<section class="card lab google-auto-ads-ignore" data-sim="false-positive">
 <h2>🧪 Test 1,000 people</h2>
 <div class="row presets"><span>Try:</span><button type="button" class="chip" data-preset="rare">Rare condition, very good test</button><button type="button" class="chip" data-preset="screen">Screening a 1-in-100 condition</button><button type="button" class="chip" data-preset="common">Common condition</button></div>
 <div class="controls sliders">

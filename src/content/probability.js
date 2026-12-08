@@ -12,21 +12,21 @@ export const PROBABILITY = [
   puzzle: `<p>A casino offers a game. It flips a fair coin until it lands heads. If heads comes up on the first flip you win $2, on the second flip $4, on the third $8, and so on: the prize doubles with every tail.</p>
 <p>How much should you pay to play? The maths says the average prize is <b>infinite</b>, so any price is a bargain. Yet most people wouldn't pay more than a few dollars, and they're arguably right.</p>`,
   lab: `<div data-sim="st-petersburg">
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>🎰 Play one game</h2>
 <div class="row"><button type="button" class="btn" data-play>Flip until heads</button></div>
 <div class="flips" data-flips></div>
 <p class="msg" data-msg aria-live="polite">Half the time you'll win just $2.</p>
 <p class="msg" data-tally></p>
 </section>
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>📈 Play thousands of games</h2>
 <div class="controls"><label>Games ${sel('games', [['1000', '1,000'], ['100000', '100,000'], ['1000000', '1,000,000']], '100000')}</label><button type="button" class="btn" data-run>Run again</button></div>
 <div data-chart></div>
 <div class="stats" data-out></div>
 <p class="hint">Watch the jumps: the average sits low for long stretches, then one lucky long run of tails drags it up. Run it again and the final average will be quite different.</p>
 </section>
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>🏦 A casino with a limited bank</h2>
 <div class="controls"><label>Most the casino can pay ${sel('bank', [['100', '$100'], ['10000', '$10,000'], ['1000000', '$1 million'], ['1000000000', '$1 billion'], ['1000000000000', '$1 trillion']], '1000000000')}</label></div>
 <p class="msg" data-fair></p>
@@ -67,14 +67,14 @@ export const PROBABILITY = [
 <p>It seems like it should be 1/2: the other child is either a boy or a girl. But the answer is <b>1/3</b>. And if you learn instead that the <em>older</em> child is a boy, the answer goes back to 1/2.</p>
 <p>Stranger still: if you learn that at least one is <b>a boy born on a Tuesday</b>, the answer becomes 13/27, about 48%.</p>`,
   lab: `<div data-sim="boy-or-girl">
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>👨‍👩‍👧‍👦 Forty random families</h2>
 <div class="controls"><label>What do you know? ${sel('rule', [['any', 'At least one is a boy'], ['older', 'The older child is a boy'], ['tuesday', 'At least one is a boy born on a Tuesday'], ['met', 'You met one child at random: a boy']], 'any')}</label><button type="button" class="btn alt" data-new>New families</button></div>
 <div class="fams" data-families></div>
 <p class="msg" data-samplemsg aria-live="polite"></p>
 <p class="hint">Each card is a family, older child first, with the weekday each was born. Faded families don't fit what you know; highlighted ones have two boys.</p>
 </section>
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>📊 Simulate 100,000 families</h2>
 <p>Out of the families that fit each piece of information, how many have two boys?</p>
 <div data-bars></div>
@@ -116,14 +116,14 @@ export const PROBABILITY = [
 <p>Here's an argument for switching: the other envelope holds either $20 or $80, each equally likely. On average that's (20 + 80) ÷ 2 = <b>$50</b>, which beats $40. So switch!</p>
 <p>But the same argument works whatever you find, and even before you open your envelope. So you should switch, then switch back, then switch again, forever. Something has gone wrong.</p>`,
   lab: `<div data-sim="two-envelopes">
-<section class="card lab" data-play>
+<section class="card lab google-auto-ads-ignore" data-play>
 <h2>✉️ Play the game</h2>
 <div class="envs"><button type="button" class="env"><span>Envelope A</span><b>?</b></button><button type="button" class="env"><span>Envelope B</span><b>?</b></button></div>
 <p class="msg" data-msg aria-live="polite"></p>
 <div class="row" data-choice hidden><button type="button" class="btn alt" data-act="keep">Keep it</button><button type="button" class="btn" data-act="swap">Switch</button></div>
 <div class="stats"><div class="stat s1"><small>When you kept</small><b data-tally="keep"></b></div><div class="stat s2"><small>When you switched</small><b data-tally="swap"></b></div></div>
 </section>
-<section class="card lab" data-simulate>
+<section class="card lab google-auto-ads-ignore" data-simulate>
 <h2>📊 Test three strategies</h2>
 <div class="controls"><label class="grow">Switch only if your envelope has less than <b data-tval></b><input type="range" name="threshold" min="1" max="250" value="100"></label><button type="button" class="btn" data-run>Run again</button></div>
 <div data-bars></div>
@@ -162,7 +162,7 @@ export const PROBABILITY = [
 </ul>
 <p>Played on its own, each game slowly loses money. But switch between them, even at random, and <b>you start winning</b>. Two losing games make a winning one.</p>`,
   lab: `<div data-sim="parrondo">
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>🔀 Simulate 2,000 players</h2>
 <div class="controls"><label>Rounds ${sel('rounds', [['200', '200'], ['500', '500'], ['1000', '1,000']], '500')}</label><button type="button" class="btn" data-run>Run again</button></div>
 <div data-chart></div>
@@ -203,7 +203,7 @@ export const PROBABILITY = [
   puzzle: `<p>Buses on your route come every 10 minutes on average. If you turn up at a random time, you'd expect to wait half of that: 5 minutes.</p>
 <p>That's only true if the buses run like clockwork. If they're irregular, your average wait is <b>longer than 5 minutes</b>. If they arrive completely at random, it's <b>10 minutes</b>, the same as the average gap between buses.</p>`,
   lab: `<div data-sim="inspection">
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>🚌 Simulate a bus stop</h2>
 <div class="controls"><label>How the buses run ${sel('pattern', [['clockwork', 'Like clockwork: every 10 minutes'], ['irregular', 'A bit irregular: 2 to 18 minutes apart'], ['bunched', 'Bunched: 2 minutes, then 18'], ['random', 'Completely random (average 10)']], 'random')}</label><button type="button" class="btn" data-run>Run again</button></div>
 <svg class="timeline" data-timeline viewBox="0 0 640 100" role="img" aria-label="Bus arrivals and passenger waits over three hours"></svg>
@@ -244,7 +244,7 @@ export const PROBABILITY = [
   puzzle: `<p>Count your friends. Now count how many friends each of your friends has, and average it. For most people, the second number is <b>bigger</b>.</p>
 <p>It sounds like a statement about popularity or self-esteem, but it's a mathematical certainty in almost any network: on average, people's friends are more popular than they are.</p>`,
   lab: `<div data-sim="friendship">
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>🫂 Explore a friendship network</h2>
 <p>Each circle is a person; the number is how many friends they have. Lines are friendships.</p>
 <svg class="net" data-net viewBox="0 0 640 380" role="img" aria-label="A friendship network of 50 people"></svg>
@@ -252,7 +252,7 @@ export const PROBABILITY = [
 <p class="msg" data-small></p>
 <div class="row"><button type="button" class="btn alt" data-new>New network</button></div>
 </section>
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>📊 In a bigger network</h2>
 <div class="stats" data-out></div>
 <p class="hint" data-bignote></p>

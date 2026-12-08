@@ -10,7 +10,7 @@ export const LOGIC = [
   puzzle: `<p>Achilles, the fastest runner in Greece, races a tortoise and gives it a 100-metre head start. Achilles runs 10 times faster.</p>
 <p>By the time Achilles reaches the tortoise's starting point, it has crawled 10 m further. When he covers those 10 m, it has moved another 1 m. Then 10 cm, then 1 cm… Every time he reaches where it was, it has moved on. So, argued the Greek philosopher Zeno, Achilles can <b>never</b> catch it.</p>`,
   lab: `<div data-sim="zeno">
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>🐢 Run the race Zeno's way</h2>
 <svg class="net" data-track viewBox="0 0 640 100" role="img" aria-label="Race track with Achilles and the tortoise"></svg>
 <p class="msg" data-now></p>
@@ -53,7 +53,7 @@ export const LOGIC = [
   puzzle: `<p>How long is the coast of an island? Walk a pair of dividers set to 50 km around a map and count the steps, and you get one answer. Set them to 10 km and the dividers follow bays and headlands the bigger setting skipped, so you get a <b>longer</b> answer. At 1 km, longer still.</p>
 <p>It never settles down. For a real coastline, there's no single "true" length.</p>`,
   lab: `<div data-sim="coastline">
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>🏝️ Measure the island</h2>
 <div class="controls"><label class="grow">Ruler length: <b data-rulerv></b><input type="range" name="ruler" min="0" max="5" step="1" value="0"></label><button type="button" class="btn alt" data-new>New island</button></div>
 <svg class="net" data-map viewBox="0 0 640 380" role="img" aria-label="Fractal island with a ruler path around the coast"></svg>
@@ -91,7 +91,7 @@ export const LOGIC = [
   puzzle: `<p>Take a number <em>c</em>, start at zero, and keep applying one rule: <b>square it and add <em>c</em></b>. For some values of <em>c</em> the result stays small forever. For others it races off towards infinity. Colour the first kind black and you get the Mandelbrot set.</p>
 <p>The black shape fits comfortably inside a 3 × 3 square, and its area is about 1.5. But its edge is <b>infinitely long</b>, and however far you zoom in, you never run out of new detail. How can a shape this small, made by a rule this simple, hold infinite complexity?</p>`,
   lab: `<div data-sim="mandelbrot">
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>🔍 Zoom in yourself</h2>
 <div class="controls">
 <label>Colours <select name="palette"><option value="classic">Classic blue and gold</option><option value="kookaburra">Kookaburra</option><option value="greengold">Green and gold</option><option value="outback">Outback</option><option value="christmas">Christmas</option></select></label>
@@ -103,7 +103,7 @@ export const LOGIC = [
 <p class="msg" data-msg aria-live="polite"></p>
 <p class="hint">Tap or click anywhere to zoom in 4× on that spot. Black points never escape; the colours show how quickly the other points fly off to infinity. After about 20 zooms (around a trillion times magnification), your browser runs out of decimal places and the picture turns blocky.</p>
 </section>
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>📏 Measure the area and the edge</h2>
 <p>Cover the set with a grid of squares. Count the squares inside it to estimate the <b>area</b>, and count the squares that sit on its edge to estimate the <b>length of the border</b>. Then make the squares smaller and measure again.</p>
 <div class="controls"><button type="button" class="btn" data-measure>Measure with finer and finer grids</button></div>
@@ -155,7 +155,7 @@ export const LOGIC = [
   puzzle: `<p>The Grand Hotel has infinitely many rooms, numbered 1, 2, 3, and on forever, and every room is occupied. A new guest arrives. In any normal hotel, the answer would be "sorry, we're full".</p>
 <p>But the manager finds a room. Then a coach turns up with infinitely many passengers, and he finds rooms for all of them too. Then infinitely many coaches arrive…</p>`,
   lab: `<div data-sim="hilbert">
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>🏨 Manage the hotel</h2>
 <div class="row"><button type="button" class="btn" data-move="one">One new guest</button><button type="button" class="btn" data-move="coach">An infinite coach</button><button type="button" class="btn" data-move="coaches">Infinitely many coaches</button><button type="button" class="btn alt" data-reset>Start again</button></div>
 <p class="msg" data-msg aria-live="polite"></p>
@@ -194,7 +194,7 @@ export const LOGIC = [
   puzzle: `<p>The Athenians preserved the ship of the hero Theseus for centuries. As its planks rotted, they were replaced one by one, until eventually no original timber was left. Was it still the Ship of Theseus?</p>
 <p>Then a twist, added centuries later: suppose someone had kept every old plank and reassembled them. Now there are two ships. <b>Which one is the real Ship of Theseus?</b></p>`,
   lab: `<div data-sim="theseus">
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>⛵ Repair the ship</h2>
 <svg class="net" data-ship viewBox="0 0 600 200" role="img" aria-label="A ship made of old and new planks"></svg>
 <div class="legend"><span><i style="background:#6b4b22"></i>Original plank</span><span><i style="background:#e8c27a"></i>New plank</span></div>

@@ -12,7 +12,7 @@ export const PHYSICS = [
   puzzle: `<p>On a traditional bow, the arrow rests against the side of the bow's handle. At full draw, the string is lined up with the target, but the arrow itself runs from the string to the <em>side</em> of the handle, so it points slightly <b>off to one side</b>.</p>
 <p>By simple geometry, the arrow should miss. Yet a well-matched arrow flies straight to the bullseye. Archers have called this the archer's paradox for over a century.</p>`,
   lab: `<div data-sim="archer">
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>🏹 Shoot in slow motion</h2>
 <div class="controls"><label class="grow">Arrow stiffness (spine): <b data-spinev>Matched to the bow</b><input type="range" name="spine" min="0" max="4" step="1" value="2"></label></div>
 <svg class="net" data-scene viewBox="0 0 640 260" role="img" aria-label="Top-down view of a bow, an arrow and a target"></svg>
@@ -55,7 +55,7 @@ export const PHYSICS = [
   puzzle: `<p>Two 30-year-old twins say goodbye. One boards a spaceship and flies to a nearby star at close to the speed of light, then turns around and comes home. The other stays on Earth.</p>
 <p>According to Einstein's special relativity, moving clocks run slow, so the traveller ages less. But from the traveller's point of view, <em>Earth</em> was moving, so shouldn't the Earth twin be younger? They can't both be younger. That's the paradox.</p>`,
   lab: `<div data-sim="twin">
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>🚀 Plan the trip</h2>
 <div class="controls">
 <label class="grow">Ship speed: <b data-speedv></b><input type="range" name="speed" min="0" max="8" step="1" value="5"></label>
@@ -99,7 +99,7 @@ export const PHYSICS = [
   puzzle: `<p>Drivers travel from Start to End by one of two routes. Each route has one busy road, where the more cars use it the slower it gets, and one wide highway that always takes 45 minutes.</p>
 <p>Now the council opens a new shortcut linking the two routes, and it takes no time at all. More options can't make things worse, surely? Yet once drivers start using it, <b>every single trip gets slower</b>.</p>`,
   lab: `<div data-sim="braess">
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>🚗 Run the morning rush</h2>
 <div class="controls">
 <label class="grow">Cars on the road: <b data-carsv></b><input type="range" name="cars" min="1000" max="10000" step="500" value="4000"></label>

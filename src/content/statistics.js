@@ -12,7 +12,7 @@ export const STATISTICS = [
   puzzle: `<p>Take a big list of real-world numbers: populations of towns, house prices, river lengths, company revenues, numbers in an annual report. What fraction start with the digit 1? You'd guess one in nine, about 11%, since there are nine possible leading digits.</p>
 <p>In fact it's about <b>30%</b>. Numbers starting with 2 make up about 18%, and by the time you reach 9 it's under <b>5%</b>. This pattern is called Benford's law.</p>`,
   lab: `<div data-sim="benford">
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>1️⃣ Test a data set</h2>
 <div class="controls"><label>Numbers ${sel('data', [['powers', 'Powers of 2 (2, 4, 8, 16 …)'], ['fib', 'Fibonacci numbers (1, 1, 2, 3, 5, 8 …)'], ['growth', 'Towns growing at random rates for random years'], ['products', 'Random numbers multiplied together'], ['uniform', 'Random whole numbers from 1 to 999'], ['heights', 'Adult heights in centimetres']], 'powers')}</label><button type="button" class="btn alt" data-run>Regenerate</button></div>
 <div data-bars></div>
@@ -58,7 +58,7 @@ export const STATISTICS = [
   puzzle: `<p>Suppose acting talent and good looks have nothing to do with each other. A casting director hires people who are strong on the two <em>combined</em>: an actor can get in by being very talented, very good-looking, or reasonably good at both.</p>
 <p>Now look only at the actors who were hired. Among them, the best-looking ones really do tend to be <b>worse at acting</b>, and vice versa. A link has appeared out of nowhere.</p>`,
   lab: `<div data-sim="berkson">
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>🎭 Run the auditions</h2>
 <div class="controls"><label class="grow">Casting picks the <b data-pickv></b> on talent plus looks<input type="range" name="pick" min="5" max="100" value="20"></label><button type="button" class="btn alt" data-new>New crowd</button></div>
 <svg class="net" data-plot viewBox="0 0 640 380" role="img" aria-label="Scatter plot of talent and looks, with cast actors highlighted"></svg>
@@ -98,7 +98,7 @@ export const STATISTICS = [
   puzzle: `<p>A class sits a test. The top 10% are praised; the bottom 10% are given a stern talking-to. On the next test, the top group's average <b>falls</b> and the bottom group's average <b>rises</b>.</p>
 <p>It's tempting to conclude that praise makes people lazy and criticism works. But you'd see exactly the same pattern if nobody had said anything at all.</p>`,
   lab: `<div data-sim="regression">
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>📉 Two tests, 1,000 students</h2>
 <div class="controls"><label class="grow">Each score is <b data-luckv></b><input type="range" name="luck" min="0" max="100" value="40"></label><button type="button" class="btn alt" data-new>New class</button></div>
 <div data-bars></div>
@@ -139,7 +139,7 @@ export const STATISTICS = [
   puzzle: `<p>American humorist Will Rogers is said to have joked that when people from Oklahoma moved to California during the Great Depression, they <b>raised the average intelligence of both states</b>.</p>
 <p>It sounds like a contradiction, but it's arithmetically possible. And it happens, with real consequences, in medical statistics.</p>`,
   lab: `<div data-sim="will-rogers">
-<section class="card lab">
+<section class="card lab google-auto-ads-ignore">
 <h2>🤠 Move a number</h2>
 <p>Click a number to move it to the other group.</p>
 <div class="groups">
