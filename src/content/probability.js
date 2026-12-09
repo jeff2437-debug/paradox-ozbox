@@ -279,4 +279,60 @@ export const PROBABILITY = [
   ],
   related: ['inspection-paradox', 'simpsons-paradox'],
 },
+/* =============================== GAMBLER'S FALLACY =============================== */
+{
+  slug: 'gamblers-fallacy', category: 'Probability', icon: '🎲', short: "Gambler's fallacy",
+  title: "The gambler's fallacy: why tails is never \"due\"",
+  metaTitle: "Gambler's Fallacy Simulator — Is Tails Due After a Run of Heads?",
+  description: "After five heads in a row, is tails due? Flip a coin, test a million flips for streaks, and see why hot and cold lottery numbers don't help.",
+  tagline: 'After a run of heads, tails feels overdue. The coin doesn\'t remember.',
+  teaser: 'Is tails due after five heads in a row? Test a million flips and see.',
+  puzzle: `<p>A fair coin has just landed heads five times in a row. What's the chance the next flip is tails?</p>
+<p>It feels like tails must be <b>due</b>, and plenty of people would bet on it. But the answer is exactly <b>50%</b>, the same as every other flip. The coin has no memory of what it did before.</p>
+<p>In 1913, a roulette wheel at the Monte Carlo Casino landed on black <b>26 times in a row</b>. Gamblers lost millions betting on red, sure that red was overdue.</p>`,
+  lab: `<div data-sim="gamblers-fallacy">
+<section class="card lab google-auto-ads-ignore">
+<h2>🪙 Flip a coin</h2>
+<div class="row"><button type="button" class="btn" data-flip>Flip</button><button type="button" class="btn" data-flip10>Flip 10</button><button type="button" class="chip" data-reset>Clear</button></div>
+<div class="flips" data-flips></div>
+<p class="msg" data-streak aria-live="polite">Flip a few times and watch for streaks.</p>
+<p class="msg" data-after></p>
+</section>
+<section class="card lab google-auto-ads-ignore">
+<h2>📊 Is tails due after a streak?</h2>
+<div class="controls"><label>Flips ${sel('n', [['100000', '100,000'], ['1000000', '1,000,000']], '1000000')}</label><button type="button" class="btn" data-run>Run again</button></div>
+<p>Every time the coin lands heads several times in a row, we look at the <b>very next flip</b>. If tails were "due", it would come up more than half the time after a long streak.</p>
+<div data-bars></div>
+<p class="hint">The marker on each bar is 50%. Long streaks are rarer, so their percentages wobble more, but they never lean towards tails.</p>
+</section>
+<section class="card lab google-auto-ads-ignore">
+<h2>🎱 Hot and cold lottery numbers</h2>
+<p>Some players pick "cold" numbers that haven't come up for a while, or "hot" numbers that keep appearing. We simulate a 6-from-45 lottery and play three strategies every draw.</p>
+<div class="controls"><label>Draws ${sel('draws', [['2000', '2,000'], ['20000', '20,000']], '20000')}</label><button type="button" class="btn" data-lotto>Run the draws</button></div>
+<div class="stats" data-lotto-out></div>
+<p class="hint">Each strategy picks 6 numbers before every draw: the 6 drawn least often in the previous 50 draws (cold), the 6 drawn most often (hot), or 6 at random. The average should be 0.8 matches for all three (6 × 6 ÷ 45).</p>
+</section>
+</div>`,
+  explain: `<h2>Why the coin doesn't remember</h2>
+<p>Each flip of a fair coin is <b>independent</b>: nothing about earlier flips changes the physics of the next one. The chance of heads is 50% on the first flip, after five heads, and after a hundred.</p>
+<p>What <i>is</i> rare is a long streak <b>before it happens</b>. Five heads in a row has a 1 in 32 chance from a standing start. But once four heads have already happened, the fifth is just one more 50/50 flip.</p>
+<h2>But doesn't it all even out?</h2>
+<p>In the long run the <b>proportion</b> of heads drifts towards 50%. That's the law of large numbers. It happens not because tails catches up, but because a few extra heads get diluted among thousands of later flips. After 10 extra heads in 20 flips, the gap can easily still be 10 after 10,000 flips, yet the percentage is almost exactly 50%.</p>
+<h2>Where people get caught</h2>
+<ul>
+<li><b>Roulette and pokies:</b> past spins say nothing about the next one. Every spin carries the same house edge.</li>
+<li><b>Lotto:</b> every number has the same chance in every draw, so "hot" and "cold" numbers make no difference to your odds. (Choosing unpopular numbers can mean sharing a prize with fewer people, but it doesn't make you more likely to win.) See <a href="https://lotto.ozbox.org/guides/how-lottery-odds-work/">how lottery odds work</a>.</li>
+<li><b>Families:</b> after three boys, the chance of a girl is still close to half.</li>
+</ul>
+<h2>The opposite mistake: the hot hand</h2>
+<p>Some people expect streaks to <b>continue</b> ("it's on a roll"). For a fair coin or a roulette wheel, that's just as wrong. Skilled human performance is different: there's real debate about whether basketball shooters get "hot", but dice and wheels don't.</p>
+<p class="hint">If gambling is affecting you or someone you know, free and confidential help is available from <a href="https://www.gamblinghelponline.org.au/">Gambling Help Online</a> or on 1800 858 858.</p>`,
+  faq: [
+    ["What is the gambler's fallacy?", 'The mistaken belief that after a run of one outcome, the opposite outcome becomes more likely, for random independent events like coin flips or roulette spins. Each event has the same odds regardless of what came before.'],
+    ['Is tails more likely after five heads?', 'No. With a fair coin, the chance of tails on the next flip is 50% no matter how many heads came before.'],
+    ['Do hot or cold lotto numbers improve my chances?', 'No. In a fair lottery every number has the same chance in every draw. Past results don\'t affect future draws.'],
+    ['What happened at Monte Carlo in 1913?', 'A roulette wheel landed on black 26 times in a row. Many gamblers bet heavily on red, believing it was overdue, and lost a great deal of money.'],
+  ],
+  related: ['penneys-game', 'st-petersburg-paradox', 'regression-to-the-mean'],
+},
 ];
