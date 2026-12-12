@@ -200,3 +200,11 @@ textarea{width:100%;font:inherit;font-size:.92rem;border:1px solid var(--line);b
 .shop-sale{background:#fff4d6;border-bottom:1px solid #ecd9a4;color:#3d2e05;font-size:.92rem;line-height:1.45}
 .shop-sale .wrap{padding:.55rem 1rem}
 .shop-sale a{color:#9a1c1c;font-weight:700;white-space:nowrap}
+.drake{display:grid;gap:.6rem;margin:.8rem 0}
+.factor{display:grid;gap:.2rem}
+.factor small{color:var(--muted,#667);font-weight:400}
+.factor .ns{display:flex;gap:.6rem;align-items:center}
+.factor input[type=text]{width:6.5rem;flex:none;font:inherit;padding:.3rem .4rem;border:1px solid #ccd;border-radius:8px;text-align:right}
+.drake-out{background:#f3f6fc;border-radius:12px;padding:.8rem 1rem;margin:.6rem 0}
+.drake-out .big{font-size:1.25rem;margin:0 0 .3rem}
+.galaxy{display:block;width:100%;max-width:320px;margin:.6rem auto}

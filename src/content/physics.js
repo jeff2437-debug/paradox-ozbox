@@ -128,4 +128,60 @@ export const PHYSICS = [
   ],
   related: ['parrondos-paradox', 'simpsons-paradox'],
 },
+/* =============================== FERMI PARADOX =============================== */
+{
+  slug: 'fermi-paradox', category: 'Physics', icon: '👽', short: 'Fermi paradox',
+  title: 'The Fermi paradox: if aliens are likely, where is everybody?',
+  metaTitle: 'Fermi Paradox Explained — Interactive Drake Equation Calculator',
+  description: 'Our galaxy has hundreds of billions of stars and billions of years of history, yet we see no sign of anyone else. Try the Drake equation calculator and explore the main answers to the Fermi paradox.',
+  tagline: 'Billions of stars, billions of years, and complete silence.',
+  teaser: 'Billions of stars and no one calling. Plug your own guesses into the Drake equation.',
+  puzzle: `<p>The Milky Way has somewhere between 100 and 400 billion stars. Most of them have planets, and many of those planets orbit where liquid water could exist. The galaxy is also about 13 billion years old, while Earth is only 4.5 billion.</p>
+<p>So even if intelligent life is rare, there has been plenty of room and plenty of time for it to appear many times over. A civilisation only slightly ahead of us could have spread across the whole galaxy long before the dinosaurs.</p>
+<p>Over lunch in 1950, the physicist Enrico Fermi asked the obvious question: <b>"Where is everybody?"</b> We still don't know.</p>`,
+  lab: `<div data-sim="fermi-paradox">
+<section class="card lab google-auto-ads-ignore">
+<h2>🔭 Drake equation calculator</h2>
+<p>In 1961 the astronomer Frank Drake broke the question into seven factors. Multiply them together to estimate how many civilisations in our galaxy might be sending out signals right now. Drag the sliders or type your own numbers.</p>
+<div class="row" data-presets><button type="button" class="chip" data-p="opt">Optimistic</button><button type="button" class="chip" data-p="mid">Middle</button><button type="button" class="chip" data-p="pes">Pessimistic</button></div>
+<div class="drake" data-factors></div>
+<div class="drake-out" data-out aria-live="polite"></div>
+<svg class="galaxy" data-galaxy viewBox="0 0 320 320" role="img" aria-label="Our galaxy with the estimated civilisations as dots"></svg>
+<p class="hint">Each dot is a civilisation that could be signalling right now (up to 2,000 shown). The yellow dot is us. The first two factors are now fairly well measured. The rest are guesses, and they can swing the answer by billions.</p>
+</section>
+<section class="card lab google-auto-ads-ignore">
+<h2>🚀 How long to fill the galaxy?</h2>
+<p>Suppose one civilisation sends out ships that settle a nearby star, wait a while, then send out ships of their own. How long would it take to reach the whole galaxy, about 100,000 light years across?</p>
+<div class="controls sliders">
+<label class="grow">Ship speed: <b data-vv></b><input type="range" name="v" min="0" max="2" step="0.05" value="1"></label>
+<label class="grow">Wait at each new star before moving on: <b data-wv></b><input type="range" name="w" min="0" max="4" step="0.05" value="3"></label>
+</div>
+<div class="stats" data-spread></div>
+<p class="hint">Assumes hops of 10 light years between stars. Even with slow ships and long pauses, the answer is a small fraction of the galaxy's age. That's what makes the silence so strange.</p>
+</section>
+</div>`,
+  explain: `<h2>Why it's a paradox</h2>
+<p>Two things seem true at once. First, the numbers look generous: so many stars, so many planets, so much time. Second, we see nothing. No radio signals, no probes, no megastructures, no visitors. If even one civilisation had spread out at a modest speed, it should be everywhere by now. The Fermi paradox is the clash between those two facts.</p>
+<h2>The main proposed answers</h2>
+<ul>
+<li><b>The Great Filter.</b> Some step between dead chemistry and a star-travelling civilisation is extremely hard. It might be behind us (life starting at all, or complex cells), which would make us lucky. Or it might be ahead of us (civilisations tend to destroy themselves), which is a grimmer thought.</li>
+<li><b>Rare Earth.</b> Simple life might be common, but complex life needs a long list of lucky conditions: a stable star, a large moon, plate tectonics, a giant planet to sweep up comets, and billions of quiet years. Earth might be very unusual.</li>
+<li><b>They're too far apart in time.</b> If civilisations last only a few thousand years (the L in the Drake equation), two of them may rarely exist at the same moment, even in a galaxy that has had many.</li>
+<li><b>The zoo hypothesis.</b> Advanced civilisations know we're here but deliberately leave us alone, like a nature reserve, until we're ready.</li>
+<li><b>We're not looking properly.</b> We've only searched a tiny fraction of the sky, at a handful of radio frequencies, for a few decades. Other civilisations might use signals we can't detect, or not broadcast at all.</li>
+<li><b>Staying home.</b> Expansion may not be inevitable. Civilisations might turn inward, live in simulations, or find interstellar travel not worth the cost.</li>
+<li><b>The dark forest.</b> If revealing yourself is dangerous, the sensible strategy is to stay quiet, and everyone else has worked that out too.</li>
+<li><b>We're early.</b> Perhaps conditions for life have only recently become common, and we're among the first.</li>
+</ul>
+<h2>What the Drake equation can and can't tell us</h2>
+<p>The Drake equation is a way of organising our ignorance, not a prediction. The first factors (how often stars form, how many have planets) have been measured by telescopes such as Kepler. But nobody knows how often life starts, how often it becomes intelligent, or how long civilisations last. Reasonable guesses for those range over many powers of ten, so the answer can be anything from millions of civilisations to essentially none.</p>
+<p>Try the presets above. The difference between "the galaxy is crowded" and "we're alone" comes almost entirely from the factors nobody has measured.</p>`,
+  faq: [
+    ['What is the Fermi paradox?', 'The puzzle that our galaxy seems old and large enough for intelligent life to have appeared and spread many times, yet we see no evidence of anyone else.'],
+    ['What is the Drake equation?', 'A formula proposed by Frank Drake in 1961 that estimates the number of civilisations in our galaxy we could detect, by multiplying the star formation rate, the fraction of stars with planets, habitable planets per system, and the chances of life, intelligence and communication, by how long civilisations last.'],
+    ['What is the Great Filter?', 'The idea that at least one step on the path from lifeless planet to galaxy-spanning civilisation is extremely unlikely. If the hard step is behind us, we are rare. If it is ahead, civilisations like ours may not last.'],
+    ['Has SETI found anything?', 'No confirmed signal has ever been found. The famous 1977 "Wow!" signal was never repeated, and searches so far have covered only a tiny part of the sky and the radio spectrum.'],
+  ],
+  related: ['birthday-paradox', 'inspection-paradox', 'twin-paradox'],
+},
 ];
