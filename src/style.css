@@ -208,3 +208,15 @@ textarea{width:100%;font:inherit;font-size:.92rem;border:1px solid var(--line);b
 .drake-out{background:#f3f6fc;border-radius:12px;padding:.8rem 1rem;margin:.6rem 0}
 .drake-out .big{font-size:1.25rem;margin:0 0 .3rem}
 .galaxy{display:block;width:100%;max-width:320px;margin:.6rem auto}
+/* Wason 2-4-6 */
+.triple{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}
+.triple input{width:5rem;font:inherit;font-size:1.1rem;padding:.35rem .5rem;border:1px solid #ccd;border-radius:8px;text-align:center}
+td.yes{color:var(--good);font-weight:700}
+td.no{color:#c0392b;font-weight:700}
+/* Falsifiability */
+.lake{display:flex;flex-wrap:wrap;gap:3px;align-content:flex-start;min-height:4.5rem;background:#dcecf7;border-radius:12px;padding:.6rem;margin:.6rem 0}
+.lake i{width:12px;height:9px;border-radius:50% 50% 45% 45%;background:#fff;box-shadow:0 0 0 1px #b9cfe0}
+.lake i.b{background:#111;box-shadow:0 0 0 2px #eb6834}
+.claims{padding-left:1.3rem}
+.claims li{margin:.2rem 0 .9rem}
+.claims li p{margin:.2rem 0}

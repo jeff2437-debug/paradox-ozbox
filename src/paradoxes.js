@@ -5,6 +5,7 @@ import { PROBABILITY } from './content/probability.js';
 import { STATISTICS } from './content/statistics.js';
 import { PHYSICS } from './content/physics.js';
 import { LOGIC } from './content/logic.js';
+import { REASONING } from './content/reasoning.js';
 
 // Birthday lab: render the calendar grid and the 23-person stats in the HTML, so nothing jumps when the script runs
 const BMONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -17,7 +18,7 @@ const birthdayStats = (n => { let q = 1; for (let k = 0; k < n; k++) q *= (365 -
     `<div class="stat"><small>Pairs of people to compare</small><b>${n * (n - 1) / 2}</b></div>` +
     `<div class="stat"><small>Chance someone shares <em>your</em> birthday</small><b>${pc(1 - (364 / 365) ** (n - 1))}</b></div>`; })(23);
 
-export const CATEGORIES = ['Probability', 'Statistics', 'Physics', 'Maths and logic'];
+export const CATEGORIES = ['Probability', 'Statistics', 'Physics', 'Maths and logic', 'Evidence and reasoning'];
 
 const LAUNCH = [
 /* =============================== MONTY HALL =============================== */
@@ -311,4 +312,4 @@ const LAUNCH = [
 },
 ];
 
-export const PARADOXES = [...LAUNCH, ...PROBABILITY, ...STATISTICS, ...PHYSICS, ...LOGIC];
+export const PARADOXES = [...LAUNCH, ...PROBABILITY, ...STATISTICS, ...PHYSICS, ...LOGIC, ...REASONING];
