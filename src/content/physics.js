@@ -128,6 +128,59 @@ export const PHYSICS = [
   ],
   related: ['parrondos-paradox', 'simpsons-paradox'],
 },
+/* =============================== RAMP METERING =============================== */
+{
+  slug: 'ramp-metering', category: 'Physics', icon: '🚦', short: 'On-ramp metering',
+  title: 'On-ramp metering: why a red light on the ramp speeds everyone up',
+  metaTitle: 'Ramp Metering Simulator — Why Ramp Signals Make Motorways Faster',
+  description: 'Holding cars at a ramp signal sounds like it adds delay, yet it gets more cars through and saves time overall. Run a motorway merge with and without a ramp signal and see the capacity drop happen.',
+  tagline: 'Make cars wait at the ramp, and the whole motorway gets faster.',
+  teaser: 'Hold cars at the ramp and everyone gets home sooner. Run the morning peak and see.',
+  puzzle: `<p>It's the morning peak. The motorway is busy but moving, and cars are pouring down an on-ramp to join it. At the bottom of the ramp, a set of traffic lights lets them on just one or two at a time, so a queue builds on the ramp.</p>
+<p>Surely making people wait can only add to the total delay? Every car still has to get onto the motorway eventually. Yet traffic engineers find the opposite: with the ramp signals on, <b>more cars get through and the total time everyone spends travelling goes down</b>, even counting the wait at the lights.</p>`,
+  lab: `<div data-sim="ramp-metering">
+<section class="card lab google-auto-ads-ignore">
+<h2>🚦 Run the morning peak</h2>
+<p>The same two hours of traffic runs twice on a 3-lane motorway: once with cars merging freely, once with a ramp signal. The peak lasts for the first hour. Ramp cars arrive in random bunches, and each run uses new random traffic.</p>
+<div class="controls sliders">
+<label>Cars on the motorway in the peak: <b data-mainv></b><input type="range" name="main" min="3000" max="5600" step="100" value="4400"></label>
+<label>Cars wanting to join from the ramp: <b data-rampv></b><input type="range" name="ramp" min="300" max="1800" step="100" value="1200"></label>
+<label>Ramp signal lets on: <b data-meterv></b><input type="range" name="meter" min="300" max="1800" step="100" value="1300"></label>
+</div>
+<svg class="net" data-road viewBox="0 0 640 150" role="img" aria-label="The motorway with and without a ramp signal, coloured by speed"></svg>
+<p class="hint">Green is free flowing, yellow and orange are slowing, red is stop-start. Darker means more crowded. The red line on the ramp is the queue. Clock: <b data-clock></b></p>
+<div class="row" data-view><button type="button" class="chip" data-v="speed" aria-pressed="true">Average speed</button><button type="button" class="chip" data-v="flow" aria-pressed="false">Cars getting through</button><button type="button" class="chip" data-v="dens" aria-pressed="false">Crowding at the merge</button><button type="button" class="btn alt" data-run>Run again</button></div>
+<div data-chart></div>
+<div class="stats" data-out></div>
+<p class="verdict warn" data-msg aria-live="polite"></p>
+<p class="hint">Each lane carries at most 2,000 cars an hour at about 100 km/h, so the motorway's capacity is 6,000 (green dashed line on the "getting through" chart). Past about 20 cars per km in each lane (red dashed line on the crowding chart), flow breaks down and only 5,400 an hour get through. Time lost counts every car's extra time compared with a clear road, including time queued on the ramp and behind the jam.</p>
+</section>
+</div>`,
+  explain: `<h2>What happens without the signal</h2>
+<p>With the default settings, 4,400 cars an hour are on the motorway and 1,200 more want to join. That's 5,600, comfortably under the road's capacity of 6,000. But traffic doesn't arrive in a smooth stream. Merging cars arrive in bunches, often released together by the traffic lights on the streets above, and squeeze into whatever gap they can find, and drivers already on the motorway brake to let them in. For a few minutes the merge gets more cars than it can carry.</p>
+<p>Once the merge is crowded past a critical point, the flow <b>breaks down</b>. Cars bunch up, brake, and then accelerate away slowly from the front of the jam. A road in stop-start traffic actually carries fewer cars an hour than the same road flowing freely just before it jammed. Engineers call this the <em>capacity drop</em>. Measurements usually put it at somewhere between a few per cent and about 15 per cent, and this simulation uses 10%.</p>
+<p>That's the trap. Now the merge passes only 5,400 cars an hour while more than that keeps arriving, so the jam grows backwards up the motorway and lasts long after the peak has passed.</p>
+<h2>What the signal does</h2>
+<p>A ramp signal holds the merge just below the critical point. It breaks up the bunches and lets cars on at a steady rate that, added to the motorway traffic, keeps the merge flowing. Because the road never breaks down, it keeps carrying the full 6,000 cars an hour. The cars held on the ramp wait a few minutes, but everyone behind the merge, on the motorway and on the ramp, gets through sooner.</p>
+<p>So the paradox is about two different kinds of capacity: the most a road can carry while it's flowing, and the much lower amount it carries once it has jammed. Holding a little traffic back keeps it in the first state.</p>
+<h2>Getting the rate right</h2>
+<p>Try the signal slider. Set it too generous and the merge breaks down anyway. Set it too strict and the queue on the ramp costs more time than the signal saves. Real systems measure traffic with sensors in the road every few seconds and adjust the rate as they go. Coordinated systems also share the job between several ramps, so no single ramp's queue spills back onto the streets around it.</p>
+<p>Ramp signals also smooth out merging, which means fewer sudden stops and fewer rear-end crashes, and they discourage short trips of one or two exits, which add the most to congestion for the shortest journey.</p>
+<h2>Ramp signals in Queensland and elsewhere</h2>
+<p>Queensland's motorways, including the M1 between Brisbane and the Gold Coast, use ramp signals as part of a "managed motorway" system along with variable speed limits. After a trial of temporary ramp metering on the M1, the Queensland Government said in 2018 that it <a href="https://statements.qld.gov.au/statements/85311" rel="noopener">cut average delay by up to 22 per cent</a> in peak periods.</p>
+<p>In Melbourne, a before-and-after study of the coordinated ramp signals on the M1 (the Monash, CityLink and West Gate) found average speeds up by about 20 km/h and fewer crashes, and estimated that coordinated ramp signals accounted for about 23 per cent of the added capacity, separate from the extra lane built at the same time (<a href="https://transport.vic.gov.au/road-and-active-transport/business-and-industry/road-and-traffic-management/smart-technology-on-freeways/studies-of-coordinated-ramp-signals-benefits" rel="noopener">Department of Transport and Planning, Victoria</a>).</p>
+<h2>How this relates to Braess's paradox</h2>
+<p>In <a href="/braess-paradox/">Braess's paradox</a>, adding a free road makes everyone slower, because each driver's best choice slows everyone else down. Ramp metering is the same idea from the other side: restricting access, which looks like it can only hurt, makes everyone faster, because one driver squeezing in at the wrong moment can cost hundreds of others a lot of time.</p>
+<p class="hint">This simulation is a simplified "cell transmission" model, a standard way traffic engineers model flow on a motorway, with one on-ramp and a fixed signal rate. Real motorways have many ramps, exits and lane changes, and real signals adjust their rate continuously.</p>`,
+  faq: [
+    ['What is ramp metering?', 'Ramp metering uses traffic lights at the end of a motorway on-ramp to let cars on one or two at a time, at a rate set by how busy the motorway is, so the merge does not get overloaded.'],
+    ['Why do ramp signals make the motorway faster when cars have to wait?', 'Once a motorway breaks down into stop-start traffic, it carries fewer cars an hour than it did while flowing freely, a drop of roughly 5 to 15 per cent. Ramp signals keep the merge just below the point where it breaks down, so the road keeps carrying its full capacity and the total delay falls, even counting the wait on the ramp.'],
+    ['What is the capacity drop?', 'The capacity drop is the fall in the number of cars a road carries per hour once traffic has jammed, compared with the maximum it carries just before breaking down. It happens because cars leave the front of a queue more slowly and with bigger gaps than they travel in fast, dense traffic.'],
+    ['Does Queensland use ramp metering?', 'Yes. Queensland motorways such as the M1 between Brisbane and the Gold Coast use ramp signals as part of managed motorway systems. A 2018 Queensland Government statement said temporary ramp metering on the M1 reduced average peak-period delay by up to 22 per cent.'],
+    ['Why are ramp signals off outside peak times?', 'When traffic is light, the merge never gets close to breaking down, so holding cars at the ramp would only add delay. Signals switch on when sensors show the motorway is getting busy.'],
+  ],
+  related: ['braess-paradox', 'inspection-paradox', 'parrondos-paradox'],
+},
 /* =============================== FERMI PARADOX =============================== */
 {
   slug: 'fermi-paradox', category: 'Physics', icon: '👽', short: 'Fermi paradox',
