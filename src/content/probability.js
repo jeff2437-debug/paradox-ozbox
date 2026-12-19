@@ -335,4 +335,66 @@ export const PROBABILITY = [
   ],
   related: ['penneys-game', 'st-petersburg-paradox', 'regression-to-the-mean'],
 },
+/* =============================== SECRETARY PROBLEM =============================== */
+{
+  slug: 'secretary-problem', category: 'Probability', icon: '🏠', short: 'Secretary problem',
+  title: 'The secretary problem: why you should reject the first 37%',
+  metaTitle: 'The Secretary Problem & the 37% Rule — Interactive Simulation',
+  description: 'You see candidates one at a time and must decide on the spot. The best strategy is to look at the first 37%, choose no one, then take the first who beats them all. Try it yourself.',
+  tagline: 'Look, then leap: the maths of knowing when to stop.',
+  teaser: 'Hiring, house hunting, dating: why the best plan is to reject the first 37%.',
+  puzzle: `<p>You're hiring for a job and 20 people have applied. You interview them one at a time, in random order. After each interview you must decide on the spot: hire this person, or reject them for good. You can't go back.</p>
+<p>You only care about one thing: hiring <b>the very best</b> of the 20. Second best counts as a failure.</p>
+<p>If you hire the first person, you have a 1 in 20 chance. Wait too long and the best may already have gone. Surely no strategy can do much better than luck?</p>
+<p>Amazingly, one simple rule finds the best candidate about <b>37% of the time</b>, whether there are 20 applicants or 20 million.</p>`,
+  lab: `<div data-sim="secretary-problem">
+<section class="card lab google-auto-ads-ignore">
+<h2>🧑‍💼 Try it yourself</h2>
+<p>Twenty candidates, each with a hidden score. You see them one at a time. Hire one when you think you've found the best. You can't go back.</p>
+<div class="sp-now" data-now aria-live="polite"></div>
+<div class="sp-seen" data-seen></div>
+<div class="row"><button type="button" class="btn" data-hire>Hire this one</button> <button type="button" class="btn alt" data-next>Reject, see next</button> <button type="button" class="btn alt" data-new hidden>New round</button></div>
+<p class="hint" data-score></p>
+</section>
+<section class="card lab google-auto-ads-ignore">
+<h2>📈 Run thousands of searches</h2>
+<p>The rule: <b>look at the first few candidates without choosing anyone</b>, then hire the first person who beats all of them. How many should you skip?</p>
+<div class="controls sliders">
+<label class="grow">Candidates: <b data-nv></b><input type="range" name="n" min="5" max="200" step="1" value="50"></label>
+<label class="grow">Skip the first: <b data-kv></b><input type="range" name="k" min="1" max="49" step="1" value="10"></label>
+</div>
+<div class="row"><button type="button" class="btn" data-best>Skip the best number</button> <button type="button" class="btn alt" data-run>Run 10,000 searches</button></div>
+<div class="stats" data-out></div>
+<div data-chart></div>
+<p class="hint">The curve shows the exact chance of hiring the very best candidate for every number you could skip. It peaks at about 37% of the candidates, with a success rate of about 37%.</p>
+</section>
+</div>`,
+  explain: `<h2>Why 37%?</h2>
+<p>There's a trade-off. If you skip too few candidates, you don't know what "good" looks like and you'll settle too early. If you skip too many, the best candidate is likely to be among the ones you rejected, and you'll end up with whoever comes last.</p>
+<p>The sweet spot balances the two. Say you skip the first <i>k</i> out of <i>n</i>. You win if the best candidate comes after the skipped group <em>and</em> nobody in between beats the best of the skipped group. Working this out, the chance of success is close to (<i>k</i>/<i>n</i>) × ln(<i>n</i>/<i>k</i>). That is largest when <i>k</i>/<i>n</i> = 1/<i>e</i> ≈ 0.368, and the chance of success at that point is also 1/<i>e</i>, about 37%.</p>
+<p>The surprising part is that the success rate doesn't fall towards zero as the pool grows. With a million candidates, a random pick has a one-in-a-million chance, but the 37% rule still finds the very best more than a third of the time.</p>
+<h2>The rule in everyday life</h2>
+<ul>
+<li><b>House hunting.</b> If you'll inspect houses over three months, spend roughly the first five weeks just looking, then buy the first one that beats everything you've seen. (In real life, good houses also sell quickly, which pushes you to look a little less.)</li>
+<li><b>Dating.</b> The rule is often applied tongue-in-cheek to dating: if you'll date from 18 to 40, "explore" until about 26, then settle with the first person better than everyone before.</li>
+<li><b>Hiring.</b> Interview a set number of candidates purely to calibrate, then offer the job to the first one who beats that group.</li>
+<li><b>Parking.</b> Driving towards a venue, pass the first stretch of spaces, then take the first good one.</li>
+</ul>
+<h2>When the rule doesn't apply</h2>
+<p>The 37% rule assumes a very specific game: you know how many candidates there are, you can't go back, they come in random order, and only the very best counts. Change the rules and the answer changes:</p>
+<ul>
+<li>If you're happy with any of the top few, you should skip fewer.</li>
+<li>If you can sometimes go back to an earlier candidate, you can afford to look longer.</li>
+<li>If you can score candidates on an absolute scale (say, a house's price per square metre), you don't need a "look" phase at all. You can just set a threshold.</li>
+<li>If candidates might say no, as in hiring or dating, the best plan is to start choosing sooner, at about 25% when half of offers are refused.</li>
+</ul>
+<p>Still, the core lesson carries over to all of these: spend some time learning what's out there before you commit, but not too long.</p>`,
+  faq: [
+    ['What is the secretary problem?', 'A puzzle in optimal stopping: candidates arrive one at a time in random order, you must accept or reject each on the spot, and you want the single best one. The best strategy is to reject roughly the first 37% and then accept the first candidate better than all of those.'],
+    ['Why is it called the 37% rule?', 'Both the share of candidates to skip and the resulting chance of picking the best one are 1/e, about 0.368, or 37%.'],
+    ['Does the 37% rule work for any number of candidates?', 'For large groups the best skip fraction and success rate both approach 37%. For small groups they are a little different: with 10 candidates you should skip 3 and succeed about 40% of the time.'],
+    ['What if I never find anyone better?', 'If the best candidate was in the group you skipped, nobody later will beat them, and under the rule you end up with the last candidate. That is why the rule fails about 63% of the time.'],
+  ],
+  related: ['gamblers-fallacy', 'inspection-paradox', 'birthday-paradox'],
+},
 ];

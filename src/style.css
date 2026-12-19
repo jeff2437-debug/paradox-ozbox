@@ -220,3 +220,10 @@ td.no{color:#c0392b;font-weight:700}
 .claims{padding-left:1.3rem}
 .claims li{margin:.2rem 0 .9rem}
 .claims li p{margin:.2rem 0}
+.sp-now{background:#f6f4fc;border-radius:12px;padding:.7rem 1rem;margin:.6rem 0;min-height:4.5rem}
+.sp-now p{margin:.2rem 0}.sp-now .big{font-size:1.15rem}
+.sp-seen{display:flex;flex-wrap:wrap;gap:.3rem;margin:.5rem 0}
+.sp-seen span{min-width:2.1rem;text-align:center;padding:.25rem .3rem;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:.9rem}
+.sp-seen .hid{color:#aaa}.sp-seen .gone{color:#999;text-decoration:line-through}
+.sp-seen .cur{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sp-seen .top{background:#ffd23c;border-color:#e0b000;color:#222}
