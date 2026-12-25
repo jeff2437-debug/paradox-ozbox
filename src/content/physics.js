@@ -126,7 +126,7 @@ export const PHYSICS = [
     ['Has Braess\'s paradox happened in real life?', 'Several cities have reported that traffic did not get worse, and sometimes improved, after major roads were closed. Seoul\'s removal of an elevated highway in the 2000s is a frequently cited example.'],
     ['Why doesn\'t everyone just go back to the old routes?', 'Because for any individual driver, switching back would be slower, given what everyone else is doing. Only a coordinated change, or closing the shortcut, gets everyone back to the faster outcome.'],
   ],
-  related: ['parrondos-paradox', 'simpsons-paradox'],
+  related: ['parrondos-paradox', 'simpsons-paradox', 'faster-is-slower'],
 },
 /* =============================== RAMP METERING =============================== */
 {
@@ -179,7 +179,65 @@ export const PHYSICS = [
     ['Does Queensland use ramp metering?', 'Yes. Queensland motorways such as the M1 between Brisbane and the Gold Coast use ramp signals as part of managed motorway systems. A 2018 Queensland Government statement said temporary ramp metering on the M1 reduced average peak-period delay by up to 22 per cent.'],
     ['Why are ramp signals off outside peak times?', 'When traffic is light, the merge never gets close to breaking down, so holding cars at the ramp would only add delay. Signals switch on when sensors show the motorway is getting busy.'],
   ],
-  related: ['braess-paradox', 'inspection-paradox', 'parrondos-paradox'],
+  related: ['braess-paradox', 'faster-is-slower', 'inspection-paradox'],
+},
+/* =============================== FASTER IS SLOWER =============================== */
+{
+  slug: 'faster-is-slower', category: 'Physics', icon: '🏃', short: 'Faster is slower',
+  title: 'Faster is slower: why a rushing crowd takes longer to leave',
+  metaTitle: 'Faster-Is-Slower Effect — Crowd Exit Simulator',
+  description: 'When everyone rushes for one door, the room can empty more slowly than if they walked. Set how hard the crowd pushes, add a pillar by the exit and watch it happen.',
+  tagline: 'Everyone hurries for the door, and everyone gets out later.',
+  teaser: 'Rush for the door and the room empties more slowly. Push harder and watch.',
+  puzzle: `<p>A hundred people are in a room with one ordinary doorway. It's time to leave. If everybody tries to move faster, the room should empty faster.</p>
+<p>Up to a point, it does. But past a brisk walk something odd happens: the harder everyone pushes towards the door, <b>the longer it takes to get them all out</b>. Physicists call it the <em>faster-is-slower</em> effect.</p>`,
+  lab: `<div data-sim="faster-is-slower">
+<section class="card lab google-auto-ads-ignore">
+<h2>🏃 Empty the room</h2>
+<p>Both rooms start with the same 100 people in the same places, and a 90 cm doorway. The steady crowd aims for a very brisk walk, 2 metres a second. You decide how hard the other crowd tries.</p>
+<div class="controls sliders">
+<label>Speed your crowd tries to go: <b data-speedv></b><input type="range" name="speed" min="1" max="8" step="0.5" value="6"></label>
+<label>Pillar in front of your crowd's door <select name="pillar"><option value="none">No pillar</option><option value="slim">Slim pillar, close to the door</option><option value="wide">Wide pillar, further back</option></select></label>
+<button type="button" class="btn" data-run>Run again</button>
+</div>
+<div class="rooms"><figure><figcaption>Steady crowd</figcaption><canvas width="560" height="500" role="img" aria-label="Steady crowd leaving through a doorway on the right"></canvas></figure><figure><figcaption>Your crowd</figcaption><canvas width="560" height="500" role="img" aria-label="Your crowd leaving through a doorway on the right"></canvas></figure></div>
+<p class="hint">Seen from above, at up to 8 times real speed. Blue people have room to move, yellow are pressed against someone, and orange are packed tightly.</p>
+<div class="stats" data-out></div>
+<p class="verdict" data-msg aria-live="polite"></p>
+<h3>People out of the room</h3>
+<div data-chart></div>
+<p class="hint">Flat steps in a line are moments when the door is blocked. The clock stops when 90 of the 100 are out, so one straggler doesn't decide the result.</p>
+</section>
+<section class="card lab google-auto-ads-ignore">
+<h2>📈 Every speed compared</h2>
+<p>One run can be lucky or unlucky. This chart shows the typical time (the median of 20 runs) for 90 people to get out at each speed. The dashed vertical line is your current setting.</p>
+<div data-curve></div>
+<p class="hint">Nobody actually reaches the higher speeds, because there's no room to. Think of them as how hard people push.</p>
+</section>
+</div>`,
+  explain: `<h2>Why pushing slows the door down</h2>
+<p>At a gentle pace, the door is the only limit. People arrive, line up loosely and slip through one after another. Going a little faster helps, because they reach the door sooner and leave less of a gap.</p>
+<p>Push harder and people arrive faster than the door can take them. They end up shoulder to shoulder, and <b>friction</b> takes over. Several people reach the opening at once, wedge against each other and the door frame, and form an <b>arch</b>, just as stones hold each other up in a stone bridge. The harder the people behind push, the tighter the arch locks. It holds for a moment, breaks, lets a few people through in a burst, and forms again.</p>
+<p>You can see it in the "People out" chart: the steady crowd's line climbs fairly evenly, while the pushing crowd's has longer flat stretches between jumps.</p>
+<h2>Where the idea comes from</h2>
+<p>Dirk Helbing, Illés Farkas and Tamás Vicsek described the effect in <a href="https://www.nature.com/articles/35035023" rel="noopener">Nature in 2000</a>, using a computer model that treats each person as a particle with somewhere to be. The simulator on this page is a small version of that model.</p>
+<h2>Does it happen with real people?</h2>
+<p>Often, but not always. In <a href="https://doi.org/10.1103/PhysRevE.92.062817" rel="noopener">experiments published in 2015</a>, about 95 volunteers left a room through a 69 cm door. When they were allowed to push softly, the average gap between one person and the next got longer than when they were told to avoid contact. The same team saw it with sheep going through a barn door, and with grains sliding through a narrow gap.</p>
+<p>Other experiments have found the opposite, with keener crowds getting out sooner. The difference seems to be <em>how</em> people hurry. Moving briskly without shoving helps; it's the hard pushing that jams the door. Some researchers have suggested "aggressive egress is slower" as a more accurate name (<a href="https://arxiv.org/abs/2007.06746" rel="noopener">a 2020 paper</a> sums up both sides).</p>
+<h2>Can a pillar in the way help?</h2>
+<p>This is the second surprise. Try the slim pillar with a pushing crowd: in this model, an obstacle right in front of the exit usually gets people out <em>sooner</em>. It takes some of the pressure from behind, so arches at the door are weaker and break more easily. Then try the wide pillar further back, which loses the benefit.</p>
+<p>That sensitivity is the catch. Early studies were promising, but <a href="https://doi.org/10.1088/1367-2630/aaf4ca" rel="noopener">experiments in 2018</a> found that an obstacle doesn't necessarily change how quickly people get through, although it did calm the sideways surges in a pushing crowd. A <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7525554/" rel="noopener">2020 study</a> found it generally helped a moderately competitive crowd, but not an extremely competitive one. It's an open research question, not a design tip.</p>
+<h2>The same trap elsewhere</h2>
+<p>A door that passes fewer people when it's overloaded is very like a motorway merge that carries fewer cars once it jams, which is why <a href="/ramp-metering/">a red light on the on-ramp can speed everyone up</a>. And as in <a href="/braess-paradox/">Braess's paradox</a>, each person does what seems best for them, and the result is worse for everyone, including them.</p>
+<p class="hint">This is a simplified model for exploring an idea. It treats people as discs that all want the same thing, and it isn't a tool for planning real exits. In a real evacuation, follow the instructions of staff and emergency services.</p>`,
+  faq: [
+    ['What is the faster-is-slower effect?', 'It is the finding that when a crowd tries to get through a narrow exit too quickly, it can take longer to get out than if everyone had moved at a steady pace. Pushing creates friction between people, which briefly blocks the door again and again.'],
+    ['Why does pushing make a crowd slower?', 'People pressed together at a doorway wedge against each other and the frame, forming a temporary arch. Extra pushing from behind locks the arch tighter, so people get through in bursts with gaps in between.'],
+    ['Has faster-is-slower been shown with real people?', 'Yes, in controlled experiments where volunteers were allowed to push softly, and also with sheep and with grains. Other experiments found that a keener crowd got out sooner, so it seems to depend on how much pushing there is.'],
+    ['Does putting a pillar in front of an exit help people get out?', 'Sometimes. In some simulations and experiments a pillar relieves pressure at the door, but others found no gain in how quickly people get through. The result depends on its size, its position and how hard the crowd is pushing.'],
+    ['What is the best speed for leaving a crowded room?', 'In this simulation a brisk but unforced pace is quickest. The general lesson is to move steadily and avoid pushing, because the door sets the limit, not how fast people walk.'],
+  ],
+  related: ['ramp-metering', 'braess-paradox', 'parrondos-paradox'],
 },
 /* =============================== FERMI PARADOX =============================== */
 {

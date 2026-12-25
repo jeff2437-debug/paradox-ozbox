@@ -227,3 +227,8 @@ td.no{color:#c0392b;font-weight:700}
 .sp-seen .hid{color:#aaa}.sp-seen .gone{color:#999;text-decoration:line-through}
 .sp-seen .cur{background:var(--accent);color:#fff;border-color:var(--accent)}
 .sp-seen .top{background:#ffd23c;border-color:#e0b000;color:#222}
+/* Faster is slower */
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.6rem 0}
+.rooms figure{margin:0}
+.rooms figcaption{font-weight:600;font-size:.92rem}
+.rooms canvas{display:block;width:100%;height:auto;aspect-ratio:11.2/10;background:#fff;border-radius:8px}
