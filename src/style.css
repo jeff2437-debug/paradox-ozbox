@@ -232,3 +232,9 @@ td.no{color:#c0392b;font-weight:700}
 .rooms figure{margin:0}
 .rooms figcaption{font-weight:600;font-size:.92rem}
 .rooms canvas{display:block;width:100%;height:auto;aspect-ratio:11.2/10;background:#fff;border-radius:8px}
+
+/* Form controls (Dec 2026): quarter padding; drop-downs, number and date boxes and buttons all 34px tall; drop-downs as wide as their longest option, capped at 20rem so long lists (like car models) stay sensible */
+select,input[type=number],input[type=date]{box-sizing:border-box;height:34px;min-height:0;padding:2px 3px;line-height:1.2}
+.btn:not(.small){box-sizing:border-box;height:34px;min-height:0;padding:1px 4px;line-height:1.2}
+a.btn{display:inline-flex;align-items:center}
+select{width:max-content;max-width:min(100%,20rem)}
