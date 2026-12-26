@@ -11,13 +11,14 @@ const SPOTS = {
   spiral: { cx: 0.0850517, cy: 0.6111290, w: 0.0009 },
   mini: { cx: -1.7549, cy: 0, w: 0.045 },
 };
-// Colour stops, cycled smoothly. The first stop is also used (darkened) for the set itself, except Classic, which uses black.
+// Colour stops, cycled smoothly. The first stop is also used (darkened) for the set itself, except Classic and Rainbow, which use black.
 const PALETTES = {
   classic: [[0, 7, 100], [32, 107, 203], [237, 255, 255], [255, 170, 0], [0, 2, 0], [0, 7, 100]],
   kookaburra: [[28, 18, 12], [150, 74, 30], [214, 140, 70], [240, 232, 215], [140, 150, 55], [40, 52, 18], [28, 18, 12]],
   greengold: [[4, 50, 28], [20, 110, 50], [255, 196, 20], [255, 244, 200], [255, 196, 20], [20, 110, 50], [4, 50, 28]],
   outback: [[40, 10, 6], [120, 35, 15], [205, 110, 45], [240, 205, 150], [70, 95, 140], [25, 35, 70], [40, 10, 6]],
   christmas: [[10, 40, 22], [180, 20, 30], [255, 210, 90], [255, 250, 235], [30, 110, 60], [10, 40, 22]],
+  rainbow: [[110, 0, 160], [30, 60, 230], [0, 190, 220], [40, 200, 60], [250, 230, 30], [255, 130, 0], [230, 20, 40], [110, 0, 160]],
 };
 let view = { ...HOME }, zooms = 0, values = new Float64Array(W * H), job = 0;
 
@@ -35,7 +36,7 @@ function escape(x0, y0, max) {
 
 function paint(rows = [0, H]) {
   const pal = PALETTES[$('[name=palette]', root).value];
-  const inside = $('[name=palette]', root).value === 'classic' ? [0, 0, 0] : pal[0].map(v => v * 0.55);
+  const inside = ['classic', 'rainbow'].includes($('[name=palette]', root).value) ? [0, 0, 0] : pal[0].map(v => v * 0.55);
   // stretch the colour cycle so the visible range shows about three cycles
   const esc = []; for (let i = 0; i < values.length; i += 37) if (values[i] >= 0) esc.push(Math.sqrt(values[i]));
   esc.sort((a, b) => a - b);

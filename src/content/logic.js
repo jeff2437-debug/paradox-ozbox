@@ -84,8 +84,8 @@ export const LOGIC = [
 {
   slug: 'mandelbrot-set', category: 'Maths and logic', icon: '🌀', short: 'Mandelbrot set',
   title: 'The Mandelbrot set: a finite shape with an infinitely long edge',
-  metaTitle: 'Mandelbrot Set Explorer — Zoom In Forever and Measure Its Infinite Edge',
-  description: 'One line of maths draws a shape with a finite area but an edge of infinite length. Zoom into the Mandelbrot set yourself, then measure its area and border and watch them disagree.',
+  metaTitle: 'Mandelbrot Set Explained: Zoom In and See How It\'s Graphed',
+  description: 'What the Mandelbrot set is, how it\'s graphed and where the rainbow colours come from. Zoom in live, then measure its finite area and infinitely long edge.',
   tagline: 'One tiny rule, repeated, draws a shape you can zoom into forever without reaching the bottom.',
   teaser: 'Finite area, infinitely long edge, one line of maths. Zoom in and measure it yourself.',
   puzzle: `<p>Take a number <em>c</em>, start at zero, and keep applying one rule: <b>square it and add <em>c</em></b>. For some values of <em>c</em> the result stays small forever. For others it races off towards infinity. Colour the first kind black and you get the Mandelbrot set.</p>
@@ -94,7 +94,7 @@ export const LOGIC = [
 <section class="card lab google-auto-ads-ignore">
 <h2>🔍 Zoom in yourself</h2>
 <div class="controls">
-<label>Colours <select name="palette"><option value="classic">Classic blue and gold</option><option value="kookaburra">Kookaburra</option><option value="greengold">Green and gold</option><option value="outback">Outback</option><option value="christmas">Christmas</option></select></label>
+<label>Colours <select name="palette"><option value="classic">Classic blue and gold</option><option value="kookaburra">Kookaburra</option><option value="greengold">Green and gold</option><option value="outback">Outback</option><option value="christmas">Christmas</option><option value="rainbow">Rainbow</option></select></label>
 <button type="button" class="btn alt" data-out>Zoom out</button>
 <button type="button" class="btn alt" data-reset>Start again</button>
 </div>
@@ -126,6 +126,18 @@ export const LOGIC = [
 <p>Pick a number <em>c</em> (it can be a complex number, which is just a point on a flat plane). Start with <em>z</em> = 0 and repeat:</p>
 <p class="formula">z → z² + c</p>
 <p>Try <em>c</em> = 1: you get 0, 1, 2, 5, 26, 677… and it explodes, so 1 is <b>outside</b> the set. Try <em>c</em> = −1: you get 0, −1, 0, −1… forever, so −1 is <b>inside</b>. Every point on the picture is one value of <em>c</em>, and the computer simply runs the rule to see whether it escapes. Once <em>z</em> gets further than 2 from zero it's guaranteed to escape, so that's when the computer stops counting and picks a colour based on how many steps it took.</p>
+<h2>How the Mandelbrot set is graphed</h2>
+<p>The picture is a graph on the <b>complex plane</b>. Each pixel stands for one number <em>c</em>: its distance across gives the real part, and its height gives the imaginary part. The whole set fits between −2 and 0.25 across, and between about −1.12 and 1.12 up and down, which is why the classic view is centred a little left of zero.</p>
+<p>To draw it, a computer goes pixel by pixel:</p>
+<ol>
+<li>Turn the pixel's position into a number <em>c</em>.</li>
+<li>Start at <em>z</em> = 0 and apply <em>z</em> → <em>z</em>² + <em>c</em> again and again.</li>
+<li>If <em>z</em> gets further than 2 from zero, stop: the point escapes, so it's outside the set.</li>
+<li>If it hasn't escaped after a few hundred or a few thousand steps, call it inside and colour it black.</li>
+</ol>
+<p>Zooming in just means choosing a smaller patch of the plane and spreading it across the same pixels. The explorer above raises the step limit as you zoom, because points near the edge can take thousands of steps to show which side they're on.</p>
+<h2>Where the rainbow colours come from</h2>
+<p>The black shape is the set itself. Everything else is coloured by <b>how many steps it took to escape</b>, sometimes called escape-time colouring. Points far from the set escape in one or two steps; points close to the edge hang on for hundreds. Mapping that step count onto a run of colours gives the famous bands and glowing halos, and cycling through a rainbow palette gives the psychedelic look. The colours are a choice, not part of the maths: try the palettes above on the same view and only the paint changes. Smooth colouring, which this page uses, blends between whole step counts so the bands fade into each other instead of forming sharp stripes.</p>
 <h2>Why the edge is infinitely long</h2>
 <p>Near the edge, a tiny change in <em>c</em> flips a point from "escapes after 900 steps" to "never escapes". Zoom in on any piece of the edge and you find more spirals, branches and tendrils, and more again inside those. Like a coastline, the edge is rough at every scale, so each finer measurement finds more wiggles to follow and the length keeps growing without limit.</p>
 <p>In fact it's as rough as a line can possibly be. In 1998 Japanese mathematician Mitsuhiro Shishikura proved that the boundary has a <b>fractal dimension of 2</b>, the same as a filled-in area, even though the boundary itself has zero area. A coastline like Britain's comes out at about 1.25.</p>
@@ -138,6 +150,8 @@ export const LOGIC = [
   faq: [
     ['What is the Mandelbrot set?', 'It\'s the set of numbers c for which repeating z → z² + c, starting from z = 0, never runs off to infinity. Drawn as a picture, those numbers form the famous black shape, and the colours outside show how quickly the other numbers escape.'],
     ['Is the Mandelbrot set infinite?', 'Its area is finite, about 1.506, and it fits inside a circle of radius 2. Its edge is infinitely long and infinitely detailed, so you can zoom in forever and keep finding new shapes.'],
+    ['How do you graph the Mandelbrot set?', 'Treat each pixel as a complex number c, with the real part across and the imaginary part up. Repeat z → z² + c from z = 0. If z ever gets further than 2 from zero the point is outside; if it never does within a few hundred steps, colour it black. The set lies between −2 and 0.25 on the real axis.'],
+    ['Why is the Mandelbrot set so colourful?', 'The set itself is just the black shape. The colours outside show how many steps each point took to escape, mapped onto a palette. Points near the edge take longest, which is why the bands and halos crowd around the border. Rainbow and other colour schemes are an artistic choice.'],
     ['Why can\'t I zoom in forever on a computer?', 'Ordinary computer numbers carry about 16 significant digits. Beyond about a trillion times magnification, neighbouring pixels round to the same number and the picture turns blocky. Specialist programs use extra-precision arithmetic to go far deeper.'],
     ['How is the Mandelbrot set related to the coastline paradox?', 'Both have edges that are rough at every scale, so their measured length keeps growing as you measure more finely. The Mandelbrot set\'s edge is as rough as a line can be, with a fractal dimension of 2.'],
   ],
