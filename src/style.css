@@ -232,3 +232,8 @@ td.no{color:#c0392b;font-weight:700}
 .rooms figure{margin:0}
 .rooms figcaption{font-weight:600;font-size:.92rem}
 .rooms canvas{display:block;width:100%;height:auto;aspect-ratio:11.2/10;background:#fff;border-radius:8px}
+
+/* Compact controls, matching Ferty Days (Dec 2026) */
+select{box-sizing:border-box;height:34px;min-height:0;line-height:1.2;padding:2px 3px;max-width:min(100%,20rem)}
+.factor input[type=text],.triple input{box-sizing:border-box;height:34px;padding:2px 3px;line-height:1.2}
+.btn:not(.small){box-sizing:border-box;height:34px;min-height:0;padding:2px 5px;line-height:1.2}
