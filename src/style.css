@@ -238,3 +238,10 @@ select,input[type=number],input[type=date]{box-sizing:border-box;height:34px;min
 .btn:not(.small){box-sizing:border-box;height:34px;min-height:0;padding:1px 4px;line-height:1.2}
 a.btn{display:inline-flex;align-items:center}
 select{width:max-content;max-width:min(100%,20rem)}
+/* Prisoner's dilemma */
+.pdlog{display:grid;gap:.35rem;margin:.5rem 0}
+.pdlog div{display:grid;grid-template-columns:3rem repeat(10,minmax(0,2.2rem));gap:4px;align-items:center;font-size:.9rem}
+.pdlog i{font-style:normal;font-weight:700;text-align:center;aspect-ratio:1;display:grid;place-items:center;border-radius:6px;background:#eeebf6}
+.pdlog i.c{background:#dbe8f9;color:#184f95}
+.pdlog i.d{background:#fbe1d6;color:#8d3510}
+.pdm th,.pdm td{font-size:.82rem;min-width:4.6rem}
