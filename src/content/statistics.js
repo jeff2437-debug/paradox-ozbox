@@ -173,4 +173,58 @@ export const STATISTICS = [
   ],
   related: ['simpsons-paradox', 'regression-to-the-mean'],
 },
+/* =============================== SURVIVORSHIP BIAS =============================== */
+{
+  slug: 'survivorship-bias', category: 'Statistics', icon: '✈️', short: 'Survivorship bias',
+  title: 'Survivorship bias: why you armour the places with no bullet holes',
+  metaTitle: 'Survivorship Bias Explained — Interactive WWII Bomber Armour Simulation',
+  description: 'Bombers come home with holes in the wings and body, but hardly any in the engines. Fly the missions, choose where to add armour, then see the planes that never came back.',
+  tagline: 'If you only study the survivors, the most important evidence is the evidence you never see.',
+  teaser: 'The returning bombers are full of holes. So where should the armour go?',
+  puzzle: `<p>It's 1943. Bombers come back from missions riddled with bullet holes, and the air force wants to bolt on extra armour. Armour is heavy, so it can only go in a few places.</p>
+<p>Someone counts the holes on the planes that made it home. The wings and body are covered in them; the engines and cockpit have very few. The obvious answer is to armour the wings and body. <b>The mathematician Abraham Wald is said to have argued the opposite:</b> put the armour where the holes <em>aren't</em>.</p>`,
+  lab: `<div data-sim="survivorship">
+<section class="card lab google-auto-ads-ignore">
+<h2>✈️ Fly the missions</h2>
+<div class="row"><button type="button" class="btn" data-fly>Send out 100 bombers</button><button type="button" class="btn alt" data-reset>Start again</button></div>
+<p class="msg" data-msg aria-live="polite"></p>
+<svg class="net plane" data-plot viewBox="0 0 400 410" role="img" aria-label="Bomber seen from above, with a dot for every bullet hole"></svg>
+<div class="legend"><span><i style="background:#2a78d6"></i>Holes on planes that came home</span><span data-lostkey hidden><i style="background:#eb6834"></i>Holes on planes that were lost</span></div>
+<div class="stats" data-out></div>
+<div data-pick hidden>
+<h3>Where should the extra armour go?</h3>
+<div class="row" data-zones></div>
+</div>
+<p class="result" data-result aria-live="polite"></p>
+<div class="controls" data-showwrap hidden><label class="check"><input type="checkbox" name="showlost" checked> Show the planes that didn't come back</label></div>
+<div data-bars></div>
+<p class="hint">Every plane is hit in random places, so each part of the plane gets hit in proportion to its size. What differs is how much damage a hit does: an engine or cockpit hit often brings a plane down, a hole in the wing usually doesn't. The damage chances are made up for illustration.</p>
+</section>
+</div>`,
+  explain: `<h2>Why the holes are in the wrong place</h2>
+<p>The bullets don't aim for the wings. Across the whole fleet, every part of a plane is hit about as often as its size would suggest. The planes that came home are the ones that happened to be hit somewhere they could survive. The planes hit in the engines or the cockpit mostly didn't come home, so their holes were never counted.</p>
+<p>So the clean engines on the returning planes aren't a sign that engines rarely get hit. They're a sign that engine hits are deadly. The missing holes are on the planes at the bottom of the sea, and that is where the armour should go.</p>
+<h2>What survivorship bias is</h2>
+<p>Survivorship bias is drawing conclusions from the things that made it through some filter, while forgetting the ones that didn't. The filter removes exactly the cases that would change your mind, so the survivors can tell a story that is the opposite of the truth. It's a kind of selection bias, a close cousin of <a href="/berksons-paradox/">Berkson's paradox</a>.</p>
+<h2>Everyday examples</h2>
+<ul>
+<li><b>"They don't build them like they used to":</b> the old houses, cars and fridges still around today are the sturdy ones. The poorly made ones from the same era were thrown out long ago.</li>
+<li><b>Investment funds:</b> funds that do badly are often closed or merged into others. An average of the funds still open today leaves the losers out and looks better than the real average investor's experience.</li>
+<li><b>Dropout billionaires:</b> you hear about the famous founders who left university, not the far larger number who left and didn't become rich.</li>
+<li><b>Success advice:</b> studying only successful businesses to find their habits misses the failed businesses that had the same habits.</li>
+<li><b>Old music and films:</b> the classics we remember from past decades are the best of their time. The forgettable ones have been forgotten, which makes the past look better than it was.</li>
+</ul>
+<h2>How to spot it</h2>
+<p>Ask: how did these examples get in front of me, and what happened to the ones that didn't? If something had to survive, succeed or stay open to be counted, the missing cases may matter more than the ones you can see. Looking for the failures is often the harder and more useful step, much like testing ideas that could prove you wrong in <a href="/falsifiability/">falsifiability</a>.</p>
+<h2>How true is the Wald story?</h2>
+<p>Abraham Wald was a real statistician who worked with the Statistical Research Group at Columbia University during World War II, and he wrote a series of memoranda on estimating how vulnerable planes were from the damage seen on those that survived. His key insight was to allow for the planes that never returned. The popular version, with a general pointing at holes on a diagram, is a later retelling: the memoranda don't say where to put armour, and the famous dotted-plane picture is a modern illustration, not Wald's. The lesson is sound even though the details have grown in the telling.</p>
+<p class="hint">Sources: Bill Casselman, <a href="https://www.ams.org/samplings/feature-column/fc-2016-06" rel="noopener">"The Legend of Abraham Wald"</a>, American Mathematical Society Feature Column (2016); <a href="https://en.wikipedia.org/wiki/Abraham_Wald" rel="noopener">Abraham Wald</a>, Wikipedia. Marc Mangel and Francisco Samaniego reviewed Wald's aircraft work in the Journal of the American Statistical Association (1984).</p>`,
+  faq: [
+    ['What is survivorship bias?', 'It is the mistake of drawing conclusions only from the people or things that survived some selection process, while ignoring those that did not. Because the failures are missing, the survivors can give a misleading picture.'],
+    ['What is the WWII bomber example of survivorship bias?', 'Returning bombers had bullet holes mostly in the wings and body. Statistician Abraham Wald reasoned that planes hit in the engines or cockpit were the ones that never came back, so armour should protect the areas with few holes on the survivors.'],
+    ['How is survivorship bias different from selection bias?', 'Survivorship bias is one kind of selection bias. In general selection bias, the way a sample is chosen distorts the results; in survivorship bias, the sample is chosen by whatever made it through, such as planes that returned or companies still in business.'],
+    ['How can I avoid survivorship bias?', 'Ask what happened to the cases you can\'t see. Look for records of the failures too, such as closed funds, failed businesses or planes that were lost, before drawing a conclusion from the survivors.'],
+  ],
+  related: ['berksons-paradox', 'regression-to-the-mean', 'falsifiability'],
+},
 ];
